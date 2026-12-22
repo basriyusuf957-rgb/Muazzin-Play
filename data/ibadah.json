@@ -2,21 +2,525 @@
   "zikir": {
     "pagi": [
       {
-        "id": "p6",
-        "title": "Memasuki Waktu Pagi",
+        "id": "p1",
+        "title": "Membaca Ayat Kursi",
         "target": 1,
-        "source": "HR. Muslim no. 2723",
-        "arab": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
-        "latin": "Ashbahna wa ashbahal mulku lillah, walhamdulillah, la ilaha illallah wahdahu la syarika lah, lahul mulku wa lahul hamdu wa huwa 'ala kulli syai'in qadir",
-        "arti": "Kami memasuki pagi dan kerajaan milik Allah, segala puji bagi Allah.",
+        "source": "QS. Al-Baqarah: 255",
+        "arab": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+        "latin": "Allāhu lā ilāha illā huw, al-ḥayyul-qayyụm, lā ta`khużuhụ sinatuw wa lā na`ụm, lahụ mā fis-samāwāti wa mā fil-arḍ, man żallażī yasyfa'u 'indahū illā bi`iżnih, ya'lamu mā baina aidīhim wa mā khalfahum, wa lā yuḥīṭụna bisyai`im min 'ilmihī illā bimā syā`, wasi'a kursiyyuhus-samāwāti wal-arḍ, wa lā ya`ụduhụ ḥifẓuhumā, wa huwal-'aliyyul-'aẓīm.",
+        "arti": "Allah tidak ada Ilah (yang berhak diibadahi) melainkan Dia Yang Hidup Kekal lagi terus menerus mengurus (makhluk-Nya); tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang ada di langit dan di bumi. Tidak ada yang dapat memberi syafa'at di sisi Allah tanpa izin-Nya. Allah mengetahui apa-apa yang (berada) dihadapan mereka, dan dibelakang mereka dan mereka tidak mengetahui apa-apa dari Ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dan Allah tidak merasa berat memelihara keduanya, Allah Mahatinggi lagi Mahabesar.",
+        "isSnippet": false
+      },
+      {
+        "id": "p2",
+        "title": "Membaca Surat Al-Ikhlas",
+        "target": 3,
+        "source": "QS. Al-Ikhlas: 1-4",
+        "arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+        "latin": "Qul huwallāhu aḥad. Allāhuṣ-ṣamad. Lam yalid wa lam yụlad. Wa lam yakul lahụ kufuwan aḥad.",
+        "arti": "Katakanlah, Dia-lah Allah Yang Maha Esa. Allah adalah (Rabb) yang segala sesuatu bergantung kepada-Nya. Dia tidak beranak dan tidak pula diperanakkan. Dan tidak ada seorang pun yang setara dengan-Nya.",
+        "isSnippet": false
+      },
+      {
+        "id": "p3",
+        "title": "Membaca Surat Al-Falaq",
+        "target": 3,
+        "source": "QS. Al-Falaq: 1-5",
+        "arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "latin": "Qul a'ụżu birabbil-falaq. Min syarri mā khalaq. Wa min syarri gāsiqin iżā waqab. Wa min syarrin-naffāṡāti fil-'uqad. Wa min syarri ḥāsidin iżā ḥasad.",
+        "arti": "Katakanlah, Aku berlindung kepada Tuhan yang menguasai subuh (fajar), dari kejahatan (makhluk yang) Dia ciptakan, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan (perempuan-perempuan) penyihir yang meniup pada buhul-buhul (talinya), dan dari kejahatan orang yang dengki apabila dia dengki.",
+        "isSnippet": false
+      },
+      {
+        "id": "p4",
+        "title": "Membaca Surat An-Naas",
+        "target": 3,
+        "source": "QS. An-Naas: 1-6",
+        "arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+        "latin": "Qul a'ụżu birabbin-nās. Malikin-nās. Ilāhin-nās. Min syarril-waswāsil-khannās. Allażī yuwaswisu fī ṣudụrin-nās. Minal-jinnati wan-nās.",
+        "arti": "Katakanlah, Aku berlindung kepada Rabb (yang memelihara dan menguasai) manusia. Raja manusia. Sembahan (Ilah) manusia. Dari kejahatan (bisikan) syaitan yang biasa bersembunyi. Yang membisikkan (kejahatan) ke dalam dada-dada manusia. Dari golongan jin dan manusia.",
+        "isSnippet": false
+      },
+      {
+        "id": "p5",
+        "title": "Membaca Asbahna wa Asbahal Mulku",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـهَ إِلاَّ اللهُ وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِيْ هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِيْ هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوْذُ بِكَ مِنَ الْكَسَلِ وَسُوْءِ الْكِبَرِ، رَبِّ أَعُوْذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ.",
+        "latin": "Ash-bahnaa wa ash-bahal mulku lillah walhamdulillah, laa ilaha illallah wahdahu laa syarika lah, lahul mulku walahul hamdu wa huwa 'ala kulli syai-in qodir. Robbi as-aluka khoiro maa fii hadzal yaum wa khoiro maa ba'dahu, wa a'udzu bika min syarri maa fii hadzal yaum wa syarri maa ba'dahu. Robbi a'udzu bika minal kasali wa su-il kibar. Robbi a'udzu bika min 'adzabin fin naari wa 'adzabin fil qobri.",
+        "arti": "Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji hanya milik Allah. Tidak ada ilah yang berhak diibadahi dengan benar kecuali Allah Yang Maha Esa, tiada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya pujian. Dia-lah Yang Mahakuasa atas segala sesuatu. Wahai Rabb, aku mohon kepada-Mu kebaikan di hari ini dan kebaikan sesudahnya. Aku berlindung kepada-Mu dari kejahatan hari ini dan kejahatan sesudahnya. Wahai Rabb, aku berlindung kepada-Mu dari kemalasan dan kejelekan di hari tua. Wahai Rabb, aku berlindung kepada-Mu dari siksaan di Neraka dan siksaan di kubur.",
+        "isSnippet": false
+      },
+      {
+        "id": "p6",
+        "title": "Membaca Allahumma Bika Asbahna",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ وَإِلَيْكَ النُّشُوْرُ",
+        "latin": "Allahumma bika ash-bahnaa wa bika amsaynaa wa bika nahyaa wa bika namuutu wa ilaikan nusyuur.",
+        "arti": "Ya Allah, dengan rahmat dan pertolongan-Mu kami memasuki waktu pagi, dan dengan rahmat dan pertolongan-Mu kami memasuki waktu sore. Dengan rahmat dan kehendak-Mu kami hidup dan dengan rahmat dan kehendak-Mu kami mati. Dan kepada-Mu kebangkitan (bagi semua makhluk).",
+        "isSnippet": false
+      },
+      {
+        "id": "p7",
+        "title": "Membaca Sayyidul Istighfar",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ أَنْتَ رَبِّيْ لاَ إِلَـهَ إِلاَّ أَنْتَ، خَلَقْتَنِيْ وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوْبَ إِلاَّ أَنْتَ",
+        "latin": "Allahumma anta robbii laa ilaha illa anta, kholaqtanii wa anaa 'abduka wa anaa 'ala 'ahdika wa wa'dika mas-tatho'tu. A'udzu bika min syarri maa shona'tu. Abu-u laka bi ni'matika 'alayya wa abu-u bi dzambii. Fagh-firlii fainnahu laa yagh-firudz dzunuuba illa anta.",
+        "arti": "Ya Allah, Engkau adalah Rabb-ku, tidak ada Ilah (yang berhak diibadahi dengan benar) kecuali Engkau, Engkau-lah yang menciptakanku. Aku adalah hamba-Mu. Aku akan setia pada perjanjianku dengan-Mu semampuku. Aku berlindung kepada-Mu dari kejelekan (apa) yang kuperbuat. Aku mengakui nikmat-Mu (yang diberikan) kepadaku dan aku mengakui dosaku, oleh karena itu, ampunilah aku. Sesungguhnya tidak ada yang dapat mengampuni dosa kecuali Engkau.",
+        "isSnippet": false
+      },
+      {
+        "id": "p8",
+        "title": "Membaca Doa Keselamatan",
+        "target": 3,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ، اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ، اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ، لاَ إِلَـهَ إِلاَّ أَنْتَ. اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لاَ إِلَـهَ إِلاَّ أَنْتَ",
+        "latin": "Allaahumma 'aafinii fii badanii, allaahumma 'aafinii fii sam'ii, allaahumma 'aafinii fii bashorii, laa ilaaha illaa anta. Allaahumma innii a'uudzu bika minal kufri wal faqr, wa a'uudzu bika min 'adzaabil qobr, laa ilaaha illaa anta.",
+        "arti": "Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah penglihatanku, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.",
+        "isSnippet": false
+      },
+      {
+        "id": "p9",
+        "title": "Membaca Doa 'Afiyah",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمَالِيْ اللَّهُمَّ اسْتُرْ عَوْرَاتِيْ وَآمِنْ رَوْعَاتِيْ. اَللَّهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِيْ، وَعَنْ يَمِيْنِيْ وَعَنْ شِمَالِيْ، وَمِنْ فَوْقِيْ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ",
+        "latin": "Allahumma innii as-alukal 'afwa wal 'aafiyah fid dunyaa wal aakhiroh. Allahumma innii as-alukal 'afwa wal 'aafiyah fii diinii wa dun-yaya wa ahlii wa maalii. Allahumas-tur 'awrootii wa aamin row'aatii. Allaahummahfazhnii min bayni yadayya wa min kholfii wa 'an yamiinii wa 'an syimaalii wa min fawqii wa a'udzu bi 'azhomatik an ughtala min tahtii.",
+        "arti": "Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan di dunia dan akhirat. Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan dalam agama, dunia, keluarga dan hartaku. Ya Allah, tutupilah auratku (aib dan sesuatu yang tidak layak dilihat orang) dan tentramkan-lah aku dari rasa takut. Ya Allah, peliharalah aku dari depan, belakang, kanan, kiri dan dari atasku. Aku berlindung dengan kebesaran-Mu, agar aku tidak disambar dari bawahku (aku berlindung dari dibenamkan ke dalam bumi).",
+        "isSnippet": false
+      },
+      {
+        "id": "p10",
+        "title": "Membaca Doa Keselamatan Hati dan Lisan",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ، أَشْهَدُ أَنْ لاَ إِلَـهَ إِلاَّ أَنْتَ، أَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِيْ، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِيْ سُوْءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+        "latin": "Allahumma 'aalimal ghoybi wasy syahaadah faathiros samaawaati wal ardh. Robba kulli syai-in wa maliikah. Asyhadu alla ilaha illa anta. A'udzu bika min syarri nafsii wa min syarrisy syaythooni wa syirkihi, wa an aqtarifa 'alaa nafsii suu-an aw ajurrohu ilaa muslim.",
+        "arti": "Ya Allah, Yang Maha Mengetahui yang ghaib dan yang nyata...",
         "isSnippet": false
       }
     ],
-    "petang": [],
-    "salat": []
+    "petang": [
+      {
+        "id": "pt1",
+        "title": "Membaca Ayat Kursi",
+        "target": 1,
+        "source": "QS. Al-Baqarah: 255",
+        "arab": "ٱللَّهُ لَآ إِلَٰهَ إِلَّا هُوَ ٱلْحَىُّ ٱلْقَيُّومُ ۚ لَا تَأْخُذُهُۥ سِنَةٌۭ وَلَا نَوْمٌۭ ۚ لَّهُۥ مَا فِى ٱلسَّمَٰوَٰتِ وَمَا فِى ٱلْأَرْضِ ۗ مَن ذَا ٱلَّذِى يَشْفَعُ عِندَهُۥٓ إِلَّا بِإِذْنِهِۦ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَىْءٍۢ مِّنْ عِلْمِهِۦٓ إِلَّا بِمَا شَآءَ ۚ وَسِعَ كُرْسِيُّهُ ٱلسَّمَٰوَٰتِ وَٱلْأَرْضَ ۖ وَلَا يَـُٔودُهُۥ حِفْظُهُمَا ۚ وَهُوَ ٱلْعَلِىُّ ٱلْعَظِيمُ",
+        "latin": "Allāhu lā ilāha illā huw, al-ḥayyul-qayyụm, lā ta`khużuhụ sinatuw wa lā na`ụm, lahụ mā fis-samāwāti wa mā fil-arḍ, man żallażī yasyfa'u 'indahū illā bi`iżnih, ya'lamu mā baina aidīhim wa mā khalfahum, wa lā yuḥīṭụna bisyai`im min 'ilmihī illā bimā syā`, wasi'a kursiyyuhus-samāwāti wal-arḍ, wa lā ya`ụduhụ ḥifẓuhumā, wa huwal-'aliyyul-'aẓīm.",
+        "arti": "Allah tidak ada Ilah (yang berhak diibadahi) melainkan Dia Yang Hidup Kekal lagi terus menerus mengurus (makhluk-Nya); tidak mengantuk dan tidak tidur. Kepunyaan-Nya apa yang ada di langit dan di bumi. Tidak ada yang dapat memberi syafa'at di sisi Allah tanpa izin-Nya. Allah mengetahui apa-apa yang (berada) dihadapan mereka, dan dibelakang mereka dan mereka tidak mengetahui apa-apa dari Ilmu Allah melainkan apa yang dikehendaki-Nya. Kursi Allah meliputi langit dan bumi. Dan Allah tidak merasa berat memelihara keduanya, Allah Mahatinggi lagi Mahabesar.",
+        "isSnippet": false
+      },
+      {
+        "id": "pt2",
+        "title": "Membaca Surat Al-Ikhlas",
+        "target": 3,
+        "source": "QS. Al-Ikhlas: 1-4",
+        "arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ هُوَ ٱللَّهُ أَحَدٌ ٱللَّهُ ٱلصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ",
+        "latin": "Qul huwallāhu aḥad. Allāhuṣ-ṣamad. Lam yalid wa lam yụlad. Wa lam yakul lahụ kufuwan aḥad.",
+        "arti": "Katakanlah, Dia-lah Allah Yang Maha Esa. Allah adalah (Rabb) yang segala sesuatu bergantung kepada-Nya. Dia tidak beranak dan tidak pula diperanakkan. Dan tidak ada seorang pun yang setara dengan-Nya.",
+        "isSnippet": false
+      },
+      {
+        "id": "pt3",
+        "title": "Membaca Surat Al-Falaq",
+        "target": 3,
+        "source": "QS. Al-Falaq: 1-5",
+        "arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ ٱلنَّفَّٰثَٰتِ فِى ٱلْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "latin": "Qul a'ụżu birabbil-falaq. Min syarri mā khalaq. Wa min syarri gāsiqin iżā waqab. Wa min syarrin-naffāṡāti fil-'uqad. Wa min syarri ḥāsidin iżā ḥasad.",
+        "arti": "Katakanlah, Aku berlindung kepada Tuhan yang menguasai subuh (fajar), dari kejahatan (makhluk yang) Dia ciptakan, dan dari kejahatan malam apabila telah gelap gulita, dan dari kejahatan (perempuan-perempuan) penyihir yang meniup pada buhul-buhul (talinya), dan dari kejahatan orang yang dengki apabila dia dengki.",
+        "isSnippet": false
+      },
+      {
+        "id": "pt4",
+        "title": "Membaca Surat An-Naas",
+        "target": 3,
+        "source": "QS. An-Naas: 1-6",
+        "arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ مَلِكِ ٱلنَّاسِ إِلَٰهِ ٱلنَّاسِ مِن شَرِّ ٱلْوَسْوَاسِ ٱلْخَنَّاسِ ٱلَّذِى يُوَسْوِسُ فِى صُدُورِ ٱلنَّاسِ مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ",
+        "latin": "Qul a'ụżu birabbin-nās. Malikin-nās. Ilāhin-nās. Min syarril-waswāsil-khannās. Allażī yuwaswisu fī ṣudụrin-nās. Minal-jinnati wan-nās.",
+        "arti": "Katakanlah, Aku berlindung kepada Rabb (yang memelihara dan menguasai) manusia. Raja manusia. Sembahan (Ilah) manusia. Dari kejahatan (bisikan) syaitan yang biasa bersembunyi. Yang membisikkan (kejahatan) ke dalam dada-dada manusia. Dari golongan jin dan manusia.",
+        "isSnippet": false
+      },
+      {
+        "id": "pt5",
+        "title": "Membaca Amsaynaa wa Amsal Mulku",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لاَ إِلَـٰهَ إِلاَّ اللَّهُ، وَحْدَهُ لاَ شَرِيْكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرٌ. رَبِّ أَسْأَلُكَ خَيْرَ مَا فِيْ هَـٰذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوْذُ بِكَ مِنْ شَرِّ مَا فِيْ هَـٰذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوْذُ بِكَ مِنَ الْكَسَلِ وَسُوْءِ الْكِبَرِ، رَبِّ أَعُوْذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+        "latin": "Amsainaa wa amsal mulku lillaah, wal hamdulillaah, laa ilaaha illallaah, wahdahu laa syariika lah, lahul mulku wa lahul hamd, wa huwa 'alaa kulli syai-in qodiir. Robbi as-aluka khoiro maa fii haadzihil-lailati wa khoiro maa ba'dahaa, wa a'uudzu bika min syarri maa fii haadzihil-lailati wa syarri maa ba'dahaa, robbi a'uudzu bika minal kasali wa suu-il kibar, robbi a'uudzu bika min 'adzaabin fin-naari wa 'adzaabin fil qobr.",
+        "arti": "Kami telah memasuki waktu sore dan kerajaan hanya milik Allah, segala puji bagi Allah. Tidak ada sesembahan yang berhak disembah kecuali Allah, Yang Maha Esa, tiada sekutu bagiNya. Bagi-Nya kerajaan dan bagiNya pujian. Dia-lah Yang Mahakuasa atas segala sesuatu. Wahai Robbku, aku mohon kepada-Mu kebaikan di malam ini dan kebaikan sesudahnya. Aku berlindung kepadaMu dari kejahatan malam ini dan kejahatan sesudahnya. Wahai Robbku, aku berlindung kepadaMu dari kemalasan dan kejelekan di hari tua. Wahai Robbku, aku berlindung kepadamu dari siksaan di Neraka dan kubur.",
+        "isSnippet": false
+      },
+      {
+        "id": "pt6",
+        "title": "Membaca Allahumma Bika Amsaynaa",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوْتُ، وَإِلَيْكَ الْمَصِيْرُ",
+        "latin": "Allaahumma bika amsainaa, wa bika ash-bahnaa, wa bika nahyaa, wa bika namuutu, wa ilaikal mashiir.",
+        "arti": "Ya Allah, dengan rahmat dan pertolonganMu kami memasuki waktu sore, dan dengan rahmat dan pertolonganMu kami memasuki waktu pagi. Dengan rahmat dan pertolonganMu kami hidup dan dengan kehendakMu kami mati. Dan kepadaMu tempat kembali (bagi semua makhluk).",
+        "isSnippet": false
+      },
+      {
+        "id": "pt7",
+        "title": "Membaca Sayyidul Istighfar",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ أَنْتَ رَبِّيْ لاَ إِلَـهَ إِلاَّ أَنْتَ، خَلَقْتَنِيْ وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوْذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوْءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوْءُ بِذَنْبِيْ فَاغْفِرْ لِيْ فَإِنَّهُ لاَ يَغْفِرُ الذُّنُوْبَ إِلاَّ أَنْتَ",
+        "latin": "Allahumma anta robbii laa ilaha illa anta, kholaqtanii wa anaa 'abduka wa anaa 'ala 'ahdika wa wa'dika mas-tatho'tu. A'udzu bika min syarri maa shona'tu. Abu-u laka bi ni'matika 'alayya wa abu-u bi dzambii. Fagh-firlii fainnahu laa yagh-firudz dzunuuba illa anta.",
+        "arti": "Ya Allah, Engkau adalah Rabb-ku, tidak ada Ilah (yang berhak diibadahi dengan benar) kecuali Engkau, Engkau-lah yang menciptakanku. Aku adalah hamba-Mu. Aku akan setia pada perjanjianku dengan-Mu semampuku. Aku berlindung kepada-Mu dari kejelekan (apa) yang kuperbuat. Aku mengakui nikmat-Mu (yang diberikan) kepadaku dan aku mengakui dosaku, oleh karena itu, ampunilah aku. Sesungguhnya tidak ada yang dapat mengampuni dosa kecuali Engkau.",
+        "isSnippet": false
+      },
+      {
+        "id": "pt8",
+        "title": "Membaca Doa Keselamatan",
+        "target": 3,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ عَافِنِيْ فِيْ بَدَنِيْ، اَللَّهُمَّ عَافِنِيْ فِيْ سَمْعِيْ، اَللَّهُمَّ عَافِنِيْ فِيْ بَصَرِيْ، لاَ إِلَـهَ إِلاَّ أَنْتَ. اَللَّهُمَّ إِنِّي أَعُوْذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوْذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لاَ إِلَـهَ إِلاَّ أَنْتَ",
+        "latin": "Allaahumma 'aafinii fii badanii, allaahumma 'aafinii fii sam'ii, allaahumma 'aafinii fii bashorii, laa ilaaha illaa anta. Allaahumma innii a'uudzu bika minal kufri wal faqr, Wa a'uudzu bika min 'adzaabil qobr, laa ilaaha illaa anta.",
+        "arti": "Ya Allah, selamatkanlah tubuhku (dari penyakit dan dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah pendengaranku (dari penyakit dan maksiat atau dari apa yang tidak aku inginkan). Ya Allah, selamatkanlah penglihatanku, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau. Ya Allah, sesungguhnya aku berlindung kepada-Mu dari kekufuran dan kefakiran. Aku berlindung kepada-Mu dari siksa kubur, tidak ada Ilah yang berhak diibadahi dengan benar kecuali Engkau.",
+        "isSnippet": false
+      },
+      {
+        "id": "pt9",
+        "title": "Membaca Doa 'Afiyah",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اَللَّهُمَّ إِنِّيْ أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِيْنِيْ وَدُنْيَايَ وَأَهْلِيْ وَمَالِيْ اللَّهُمَّ اسْتُرْ عَوْرَاتِيْ وَآمِنْ رَوْعَاتِيْ. اَللَّهُمَّ احْفَظْنِيْ مِنْ بَيْنِ يَدَيَّ، وَمِنْ خَلْفِيْ، وَعَنْ يَمِيْنِيْ وَعَنْ شِمَالِيْ، وَمِنْ فَوْقِيْ، وَأَعُوْذُ بِعَظَمَتِكَ أَنْ أُغْتَالَ مِنْ تَحْتِيْ",
+        "latin": "Allahumma innii as-alukal 'afwa wal 'aafiyah fid dunyaa wal aakhiroh. Allahumma innii as-alukal 'afwa wal 'aafiyah fii diinii wa dun-yaya wa ahlii wa maalii. Allahumas-tur 'awrootii wa aamin row'aatii. Allaahummahfazhnii min bayni yadayya wa min kholfii wa 'an yamiinii wa 'an syimaalii wa min fawqii wa a'udzu bi 'azhomatik an ughtala min tahtii.",
+        "arti": "Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan di dunia dan akhirat. Ya Allah, sesungguhnya aku memohon kebajikan dan keselamatan dalam agama, dunia, keluarga dan hartaku. Ya Allah, tutupilah auratku (aib dan sesuatu yang tidak layak dilihat orang) dan tentramkan-lah aku dari rasa takut. Ya Allah, peliharalah aku dari depan, belakang, kanan, kiri dan dari atasku. Aku berlindung dengan kebesaran-Mu, agar aku tidak disambar dari bawahku (aku berlindung dari dibenamkan ke dalam bumi).",
+        "isSnippet": false
+      },
+      {
+        "id": "pt10",
+        "title": "Membaca Doa Keselamatan Hati dan Lisan",
+        "target": 1,
+        "source": "Arofta TV",
+        "arab": "اَللَّهُمَّ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ، رَبَّ كُلِّ شَيْءٍ وَمَلِيْكَهُ، أَشْهَدُ أَنْ لاَ إِلَـهَ إِلاَّ أَنْتَ، أَعُوْذُ بِكَ مِنْ شَرِّ نَفْسِيْ، وَمِنْ شَرِّ الشَّيْطَانِ وَشِرْكِهِ، وَأَنْ أَقْتَرِفَ عَلَى نَفْسِيْ سُوْءًا أَوْ أَجُرَّهُ إِلَى مُسْلِمٍ",
+        "latin": "Allahumma 'aalimal ghoybi wasy syahaadah faathiros samaawaati wal ardh. Robba kulli syai-in wa maliikah. Asyhadu alla ilaha illa anta. A'udzu bika min syarri nafsii wa min syarrisy syaythooni wa syirkihi, wa an aqtarifa 'alaa nafsii suu-an aw ajurrohu ilaa muslim.",
+        "arti": "Ya Allah Yang Mahamengetahui yang ghaib dan yang nyata, wahai Rabb Pencipta langit dan bumi...",
+        "isSnippet": false
+      }
+    ],
+    "salat": [
+      {
+        "id": "s1",
+        "title": "Istighfar & Doa Keselamatan",
+        "target": 3,
+        "source": "Mozaik Islam",
+        "arab": "أَسْتَغْفِرُ اللهَ اللَّهُمَّ أَنْتَ السَّلامُ، وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",
+        "latin": "Astaghfirullah. Allahumma anta assalaam, wa minka assalaam, tabaarakta yaa dzal jalaali wal ikraam.",
+        "arti": "Aku memohon ampun kepada Allah. Ya Allah, Engkau Mahasejahtera, dan dari-Mu kesejahteraan. Mahasuci Engkau, wahai Rabb Pemilik keagungan dan kemuliaan.",
+        "isSnippet": false
+      },
+      {
+        "id": "s2",
+        "title": "Kalimat Tauhid Penolak Hambatan",
+        "target": 1,
+        "source": "Mozaik Islam",
+        "arab": "لا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ، اللَّهُمَّ لَا مَانِعَ لِمَا أَعْطَيْتَ، وَلَا مُعْطِيَ لِمَا مَنَعْت, وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "latin": "Laa ilaaha illa Allahu wahdahu laa syariika lahu, lahul mulku wa lahul hamdu wa huwa 'ala kulli syai'in qadiir, Allahumma laa maani'a limaa a'thaita wa laa mu'thiya limaa mana'ta wa laa dzal jaddi minka aljaddu.",
+        "arti": "Tidak ada ilah yang berhak diibadahi dengan benar melainkan hanya Allah Yang Mahaesa, tidak ada sekutu bagi-Nya. Bagi-Nya segala kerajaan dan bagi-Nya segala pujian. Dia Mahakuasa atas segala sesuatu. Ya Allah, tidak ada yang mencegah apa yang Engkau beri dan tidak ada yang memberi apa yang Engkau cegah. Tidak berguna kekayaan dan kemuliaan itu bagi pemiliknya dari (siksa)-Mu.",
+        "isSnippet": false
+      },
+      {
+        "id": "s3",
+        "title": "Tasbih, Tahmid, dan Takbir",
+        "target": 33,
+        "source": "Mozaik Islam",
+        "arab": "سُبْحَانَ اللهِ • اَلْحَمْدُ لِلَّهِ • اللهُ أَكْبَرُ",
+        "latin": "Subhaanallah • Alhamdulillah • Allahu akbar",
+        "arti": "Mahasuci Allah, segala puji bagi Allah, Allah Mahabesar.",
+        "isSnippet": false
+      },
+      {
+        "id": "s4",
+        "title": "Kalimat Tauhid Penyempurna Zikir",
+        "target": 1,
+        "source": "Mozaik Islam",
+        "arab": "لا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيْرُ",
+        "latin": "Laa ilaaha illa Allahu wahdahu laa syariika lahu lahul mulku wa lahul hamdu wa huwa 'ala kulli syai'in qadiir.",
+        "arti": "Tidak ada tuhan yang berhak diibadahi dengan benar melainkan hanya Allah Yang Maha Esa, tidak ada sekutu bagi-Nya. Bagi-Nya kerajaan dan bagi-Nya segala puji. Dialah Yang Mahakuasa atas segala sesuatu.",
+        "isSnippet": false
+      },
+      {
+        "id": "s5",
+        "title": "Surat Al-Ikhlas",
+        "target": 1,
+        "source": "QS. Al-Ikhlas: 1-4",
+        "arab": "قُلْ هُوَ اللهُ أَحَدٌ اللهُ الصَّمَدُ لَمْ يَلِدْ وَلَمْ يُولَدْ وَلَمْ يَكُنْ لَهُ كُفُوًا أَحَدٌ",
+        "latin": "Qul huwallahu ahad. Allah hus-samad. Lam yalid wa lam yuulad. Wa lam yakul-lahu kufuwan ahad.",
+        "arti": "Katakanlah (Muhammad), Dialah Allah Yang Maha Esa. Allah tempat meminta segala sesuatu. Dia tidak beranak dan tidak pula diperanakkan. Dan tidak ada sesuatu yang setara dengan Dia.",
+        "isSnippet": false
+      },
+      {
+        "id": "s6",
+        "title": "Surat Al-Falaq",
+        "target": 1,
+        "source": "QS. Al-Falaq: 1-5",
+        "arab": "قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ مِن شَرِّ مَا خَلَقَ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ",
+        "latin": "Qul a'uzoo bi rabbil-falaq. Min sharri ma khalaq. Wa min sharri ghasiqin iza waqab. Wa min sharrin-naffaa-thaati fil 'uqad. Wa min shar ri haasidin iza hasad.",
+        "arti": "Katakanlah, Aku berlindung kepada Tuhan yang menguasai subuh (fajar), dari kejahatan (makhluk yang) Dia ciptakan, dari kejahatan malam apabila telah gelap gulita, dari kejahatan (perempuan-perempuan) penyihir yang meniup pada buhul-buhul (talinya), dan dari kejahatan orang yang dengki apabila dia dengki.",
+        "isSnippet": false
+      },
+      {
+        "id": "s7",
+        "title": "Surat An-Naas",
+        "target": 1,
+        "source": "QS. An-Naas: 1-6",
+        "arab": "قُلْ أَعُوذُ بِرَبِّ النَّاسِ مَلِكِ النَّاسِ إِلَٰهِ النَّاسِ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ مِنَ الْجِنَّةِ وَالنَّاسِ",
+        "latin": "Qul a'uzu birabbin naas. Malikin naas. Ilaahin naas. Min sharril was waasil khannaas. Al lazee yuwas wisu fee sudoorin naas. Minal jinnati wan naas.",
+        "arti": "Katakanlah, Aku berlindung kepada Tuhannya manusia, Raja manusia, sembahan manusia, dari kejahatan (bisikan) setan yang bersembunyi, yang membisikkan (kejahatan) ke dalam dada manusia, dari (golongan) jin dan manusia.",
+        "isSnippet": false
+      },
+      {
+        "id": "s8",
+        "title": "Ayat Kursi",
+        "target": 1,
+        "source": "QS. Al-Baqarah: 255",
+        "arab": "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+        "latin": "Allahu laaa ilaaha illaa Huwal Haiyul Qaiyoom; laa taakhuzuhoo sinatunw wa laa nawm; lahoo maa fissamaawaati wa maa fil ard; man zal lazee yashfa'u indahooo illaa bi-iznih; ya'lamu maa baina aydeehim wa mww khalfahum wa laa yuheetoona bishai'im min 'ilmihee illaa bimaa shaaa'; wasi'a Kursiyyuhus samaawaati wal arda wa laa ya'ooduho hifzuhumaa; wa Huwal Aliyyul 'Azeem",
+        "arti": "Allah, tidak ada Tuhan selain Dia. Yang Mahahidup, Yang terus menerus mengurus (makhluk-Nya), tidak mengantuk dan tidak tidur. Milik-Nya apa yang ada di langit dan apa yang ada di bumi. Tidak ada yang dapat memberi syafaat di sisi-Nya tanpa izin-Nya. Dia mengetahui apa yang di hadapan mereka dan apa yang di belakang mereka, dan mereka tidak mengetahui sesuatu apa pun tentang ilmu-Nya melainkan apa yang Dia kehendaki. Kursi-Nya meliputi langit dan bumi. Dan Dia tidak merasa berat memelihara keduanya, dan Dia Mahatinggi, Mahabesar.",
+        "isSnippet": false
+      }
+    ]
   },
   "guide": {
-    "salat": [],
-    "wudu": []
+    "salat": [
+      {
+        "step": 1,
+        "title": "Membaca Doa Iftitah",
+        "desc": "Setelah takbiratul ihram, beliau diam sebentar lalu membaca salah satu doa iftitah (lebih utama berganti-ganti di waktu yang berbeda).",
+        "arab": "اللَّهُمَّ بَاعِدْ بَيْنِي وَبَيْنَ خَطَايَايَ كَمَا بَاعَدْتَ بَيْنَ الْمَشْرِقِ وَالْمَغْرِبِ اللَّهُمَّ نَقِّنِي مِنْ خَطَايَايَ كَمَا يُنَقَّى الثَّوْبُ الْأَبْيَضُ مِنْ الدَّنَسِ اللَّهُمَّ اغْسِلْنِي مِنْ خَطَايَايَ بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ • سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ وَتَبَارَكَ اسْمُكَ وَتَعَالَى جَدُّكَ وَلَا إِلَهَ غَيْرَكَ • اللَّهُمَّ رَبَّ جَبْرَائِيلَ وَمِيكَائِيلَ وَإِسْرَافِيلَ فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ عَالِمَ الْغَيْبِ وَالشَّهَادَةِ أَنْتَ تَحْكُمُ بَيْنَ عِبَادِكَ فِيمَا كَانُوا فِيهِ يَخْتَلِفُونَ اهْدِنِي لِمَا اخْتُلِفَ فِيهِ مِنْ الْحَقِّ بِإِذْنِكَ إِنَّكَ تَهْدِي مَنْ تَشَاءُ إِلَى صِرَاطٍ مُسْتَقِيمٍ",
+        "latin": "ALLAAHUMMA BAA'ID BAINII WABAINA KHATHAYAAYA KAMAA BAA'ADTA BAINAL MASYRIQI WAL MAGHRIB, ALLAAHUMMA NAQQINII MIN KHOTHAAYAAYA KAMAA YUNAQQATS TSAUBUL ABYADHU MINAD DANAS, ALLAAHUMMAGH SIL NII MIN KHATHAAYAAYA BIILMAA'I WATSTSALJ WALBARAD • SUBHANAKA ALLAHUMMA WA BIHAMDIKA WA TABARAKAS-MUKA WA TA 'ALA JADDUKA WA LA ILAHA GHAIRAKA • ALLAHUMMA RABBA JABRAA`IIL WA MIIKAA`IIL WA ISRAAFIIL FAATHIRAS SAMAAWAATI WAL ARDLI 'AALIMAL GHAIBI WASY SYAHAADAH ANTA TAHKUMU BAINA 'IBAADIKA FIIMAA KAANUU FIIHI YAKHTALIFUUN IHDINII LIMA UKHTULIFA FIIHI MINAL HAQQI BIIDZNIKA INNAKA TAHDII MAN TASYAA`U ILAA SHIRAATHIN MUSTAQIIM",
+        "arti": "Ya Allah, jauhkanlah aku antara diriku dengan kesalahan-kesalahanku sebagaimana Engkau menjauhkan timur dan barat, bersihkanlah serta cucilah aku dari kesalahan-kesalahanku. Juga riwayat lain: Mahasuci Engkau ya Allah... serta doa iftitah Rabb Jibril, Mikail, dan Israfil.",
+        "ref": "HR. Bukhari, Muslim, Abu Dawud [6-8]",
+        "isSnippet": false
+      },
+      {
+        "step": 2,
+        "title": "Isti'adzah (Mohon Perlindungan)",
+        "desc": "Memohon perlindungan kepada Allah dari setan yang terkutuk sebelum membaca Al-Fatihah.",
+        "arab": "أَعُوذُ بِاللهِ مِنَ الشَّيْطَانِ الرَّجِيْمِ مِنْ هَمْزِهِ وَنَفْخِهِ وَنَفْثِهِ • أَعُوذُ بِاللهِ السَّمِيْعِ الْعَلِيْمِ مِنَ الشَّيْطَانِ الرَّجِيِمِ",
+        "latin": "A'udzu billahi minasy-syaithanir-rajim min hamzihi wa nafkhihi wa naftsihi • A'udzu billahis-sami'il-'alim minasy-syaithanir-rajim",
+        "arti": "Aku berlindung kepada Allah dari setan yang terkutuk, dari gilaannya, kesombongannya, dan syairnya yang tercela; atau dari setan yang terkutuk dengan menyebut As-Sami' Al-'Alim.",
+        "ref": "HR. Abu Dawud, Ibnu Majah, Tirmidzi [9-10]",
+        "isSnippet": false
+      },
+      {
+        "step": 3,
+        "title": "Membaca Basmalah",
+        "desc": "Dibaca secara sir (tidak dikeraskan secara terus-menerus).",
+        "arab": "بِسْمِ اللهِ الرَّحْمَنِ الرَّحِيْمِ",
+        "latin": "BISMILLAHIR RAHMAANIR RAHIIM",
+        "arti": "Dengan Nama Allah Yang Maha Pengasih, Maha Penyayang.",
+        "ref": "Muttafaq 'alaih [11-12]",
+        "isSnippet": false
+      },
+      {
+        "step": 4,
+        "title": "Membaca Surat Al-Fatihah & Aamiin",
+        "desc": "Berhenti pada setiap akhir ayat, lalu mengucapkan aamiin (keras pada salat jahriyyah) dan diam sebentar.",
+        "arab": "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ ٱلْحَمْدُ لِلَّهِ رَبِّ ٱلْعَٰلَمِينَ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ مَٰلِكِ يَوْمِ ٱلدِّينِ إِيَّاكَ نَعْبُدُ وَإِيَّاكَ نَسْتَعِينُ ٱهْدِنَا ٱلصِّرَٰطَ ٱلْمُسْتَقِيمَ صِرَٰطَ ٱلَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ ٱلْمَغْضُوبِ عَلَيْهِمْ وَلَا ٱلضَّآلِّينَ",
+        "latin": "Bismillahirrahmanirrahim Alhamdulillahi rabbil 'alamin Arrahmanirrahim Maliki yaumiddin Iyyaka na'budu wa iyyaka nasta'in Ihdinas-siratal mustaqim Siratalladzina an'amta 'alaihim ghairil maghdhubi 'alaihim wa lad-dhallin",
+        "arti": "Dengan menyebut nama Allah Yang Maha Pemurah lagi Maha Penyayang. Segala puji bagi Allah, Tuhan semesta alam... jalan orang-orang yang telah Engkau beri nikmat, bukan yang dimurkai dan bukan yang sesat.",
+        "ref": "HR. Abu Dawud [13]",
+        "isSnippet": false
+      },
+      {
+        "step": 5,
+        "title": "Membaca Surat / Ayat Al-Qur'an",
+        "desc": "Membaca surat atau ayat setelah Al-Fatihah pada rakaat pertama dan kedua (jahriyyah pada Subuh serta 2 rakaat pertama Maghrib & Isya; sir pada Dzuhur & Ashar), lalu berhenti sejenak sebelum rukuk.",
+        "arab": "",
+        "latin": "",
+        "arti": "Berhenti di akhir tiap ayat dan tenangkan napas sebelum turun rukuk.",
+        "ref": "Shifatu Shalaatin Nabi ﷺ",
+        "isSnippet": false
+      },
+      {
+        "step": 6,
+        "title": "Rukuk",
+        "desc": "Bertakbir sambil mengangkat tangan sejajar bahu/telinga, punggung rata sejajar kepala, telapak tangan bertumpu pada lutut dengan jari dibentangkan, lalu bertasbih dengan tuma'ninah.",
+        "arab": "سُبْحَانَ رَبِّيَ الْعَظِيمِ • سُبْحَانَ رَبِّيَ الْعَظِيمِ وَبِحَمْدِهِ • سُبُّوحٌ قُدُّوسٌ رَبُّ الْمَلَائِكَةِ وَالرُّوحِ",
+        "latin": "SUBHAANA RABBIYAL 'AZHIIM • SUBHAANA RABBIYAL 'AZHIIM WA BIHAMDIHI • SUBBUUHUN QUDDUUSUN RABBUL MALAAIKATI WARRUKH",
+        "arti": "Mahasuci Rabb-ku Yang Mahaagung; Mahasuci Engkau dan Mahabersih, Rabb para Malaikat dan Ruh (Jibril).",
+        "ref": "HR. Ahmad, Abu Dawud, Muslim [14-16]",
+        "isSnippet": false
+      },
+      {
+        "step": 7,
+        "title": "I'tidal (Mengangkat Kepala dari Rukuk)",
+        "desc": "Bangkit sambil mengangkat tangan sejajar bahu/telinga; imam/munfarid membaca sami'allahu liman hamidah, lalu setelah tegak membaca tahmid.",
+        "arab": "سَمِعَ اللَّهُ لِمَنْ حَمِدَهُ • رَبَّنَا وَلَكَ الْحَمْدُ • رَبَّنَا وَلَكَ الْحَمْدُ مِلْءَ السَّمَوَاتِ وَمِلْءَ الْأَرْضِ وَمِلْءَ مَا شِئْتَ مِنْ شَيْءٍ بَعْدُ • أَهْلُ الثَّنَاءِ وَالْمَجْدِ أَحَقُّ مَا قَالَ الْعَبْدُ وَكُلُّنَا لَكَ عَبْدٌ, اللهُمَّ لَا مَانِعَ لَمَا أَعْطَيْتَ وَلَا مُعْطِيَ لِمَا مَنَعْتَ وَلَا يَنْفَعُ ذَا الْجَدِّ مِنْكَ الْجَدُّ",
+        "latin": "SAMI'ALLAHU LIMAN HAMIDAH • RABBANAA WA LAKAL HAMDU • RABBANAA LAKAL HAMDU MIL-AS SAMAWAATI WA MIL-AL ARDHI WA MIL-A MAA SYI'TA MIN SYAY-IN BA'DU • AHLUTS TSANAA'I WAL MAJDI AHAQQU MAA QOOLAL A'BDU WA KULLUNAA LAKA 'ABDUN, ALLAHUMMA LAA MAANI'A LIMAA A'THOYTA WA LAA MU'THIYAA LIMAA MANA'TA WA LAA YANFA'U DZAL JADDI MINKAL JADDU",
+        "arti": "Allah Maha Mendengar orang yang memuji-Nya. Wahai Rabb kami, hanya bagi-Mu segala puji sepenuh langit, bumi, dan apa yang Engkau kehendaki setelahnya.",
+        "ref": "Muttafaq 'alaih & HR. Muslim [17-23]",
+        "isSnippet": false
+      },
+      {
+        "step": 8,
+        "title": "Sujud Pertama",
+        "desc": "Bertakbir dan turun sujud dengan tujuh anggota badan, menjauhkan lengan dari lambung serta perut dari paha, menegakkan kaki menghadap kiblat, lalu memperbanyak doa.",
+        "arab": "سُبْحَانَ رَبِّيَ الْأَعْلَى • سُبْحَانَكَ اللَّهُمَّ رَبَّنَا وَبِحَمْدِكَ اللَّهُمَّ اغْفِرْ لِي • سُبُّوحٌ قُدُّوسٌ رَبُّ الْمَلَائِكَةِ وَالرُّوحِ",
+        "latin": "SUBHAANA RABBIYAL A'LAA • ALLAHUMMA RABBANAA WABIHAMDIKA, ALLAHUMMAGHFIRLII • SUBBUUHUN QUDDUUSUN RABBUL MALAAIKATI WARRUKH",
+        "arti": "Mahasuci Rabb-ku Yang Mahatinggi; Mahasuci Engkau ya Allah Rabb kami, ampunilah aku.",
+        "ref": "HR. Ahmad, Muslim, Muttafaq 'alaih [24-37]",
+        "isSnippet": false
+      },
+      {
+        "step": 9,
+        "title": "Duduk di Antara Dua Sujud",
+        "desc": "Mengangkat kepala seraya bertakbir, duduk iftirasy (atau iq'aa' yang dibolehkan), meletakkan tangan di paha, dan berdoa dengan tuma'ninah.",
+        "arab": "اللَّهُمَّ اغْفِرْ لِي وَارْحَمْنِي وَاجْبُرْنِي وَارْفَعْنِي وَاهْدِنِي وَعَافِنِي وَارْزُقْنِي • رَبِّ اغْفِرْ لِي رَبِّ اغْفِرْ لِي",
+        "latin": "RABBIGHFIR LII WARHAMNII WAJBURNII WARFA'NII WAHDINII WA'AFINII WARZUQNII • RABBIGHFIRLI, RABBIGHFIRLI",
+        "arti": "Ya Allah, ampunilah aku, kasihanilah aku, cukupilah aku, angkatlah derajatku, berilah aku petunjuk, sehatkanlah aku, dan berilah aku rezeki.",
+        "ref": "HR. Abu Dawud, Tirmidzi, Ibnu Majah [38-43]",
+        "isSnippet": false
+      },
+      {
+        "step": 10,
+        "title": "Sujud Kedua & Bangkit ke Rakaat Berikutnya",
+        "desc": "Sujud kedua seperti sujud pertama (menyempurnakan satu rakaat), lalu bangkit bertakbir (pada rakaat 2 tanpa iftitah & ta'awudz; pada rakaat 3–4 cukup Al-Fatihah).",
+        "arab": "سُبْحَانَ رَبِّيَ الْأَعْلَى",
+        "latin": "SUBHAANA RABBIYAL A'LAA",
+        "arti": "Mahasuci Rabb-ku Yang Mahatinggi.",
+        "ref": "HR. Muslim & Bukhari [44-47]",
+        "isSnippet": false
+      },
+      {
+        "step": 11,
+        "title": "Tasyahud Awal",
+        "desc": "Duduk iftirasy setelah rakaat kedua pada salat yang memiliki dua tasyahud, berisyarat dengan telunjuk, lalu membaca tasyahud awal.",
+        "arab": "التَّحِيَّاتُ لِلَّهِ وَالصَّلَوَاتُ وَالطَّيِّبَاتُ السَّلَامُ عَلَيْكَ أَيُّهَا النَّبِيُّ وَرَحْمَةُ اللَّهِ وَبَرَكَاتُهُ السَّلَامُ عَلَيْنَا وَعَلَى عِبَادِ اللَّهِ الصَّالِحِينَ أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللَّهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُهُ وَرَسُولُهُ",
+        "latin": "ATTAHIYAATULILLAH WA ASH SHALAWATU WATH THAYYIBAT ASSALAAMU ALAIKA AYYUHANNABIYU WA RAHMATULLAHI WA BARAKAATUHU ASSALAAMU 'ALAINA WA 'ALA 'IBAADILLAHISH SHAALIHIINA ASYHADU AN LAA ILAAHA ILLAALLAHU WA ASYHADU ANNA MUHAMMADAN 'ABDUHU WA RASUULUH",
+        "arti": "Segala pujian milik Allah, kesejahteraan, dan kebaikan; semoga kesejahteraan, rahmat, dan berkah terlimpah atas Nabi, atas kita dan hamba-hamba yang saleh; aku bersaksi tiada ilah selain Allah dan Muhammad hamba serta rasul-Nya.",
+        "ref": "Muttafaq 'alaih [48-55]",
+        "isSnippet": false
+      },
+      {
+        "step": 12,
+        "title": "Tasyahud Akhir & Shalawat Ibrahimiyah",
+        "desc": "Duduk tawarruk (atau iftirasy) pada rakaat terakhir, membaca tasyahud lalu dilanjutkan shalawat Ibrahimiyah.",
+        "arab": "اللَّهُمَّ صَلِّ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا صَلَّيْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ اللَّهُمَّ بَارِكْ عَلَى مُحَمَّدٍ وَعَلَى آلِ مُحَمَّدٍ كَمَا بَارَكْتَ عَلَى إِبْرَاهِيمَ وَعَلَى آلِ إِبْرَاهِيمَ إِنَّكَ حَمِيدٌ مَجِيدٌ",
+        "latin": "ALLAHUMMA SHALLI 'ALAA MUHAMMAD WA 'ALAA AALI MUHAMMAD KAMAA SHALLAITA 'ALAA IBRAAHIM WA 'ALAA AALII IBRAAHIM INNAKA HAMIIDUM MAJIID. ALLAAHUMMA BAARIK 'ALAA MUHAMMAD WA'ALAA AALI MUHAMMAD KAMAA BAARAKTA 'ALAA IBRAAHIM WA 'ALAA 'AALI IBRAHIIMA INNAKA HAMIIDUM MAJIID",
+        "arti": "Ya Allah, berilah shalawat dan keberkahan kepada Muhammad dan keluarga Muhammad sebagaimana Engkau memberi shalawat dan keberkahan kepada Ibrahim dan keluarga Ibrahim; sesungguhnya Engkau Maha Terpuji lagi Mahamulia.",
+        "ref": "Muttafaq 'alaih & HR. Bukhari [56-58]",
+        "isSnippet": false
+      },
+      {
+        "step": 13,
+        "title": "Perlindungan dari 4 Perkara & Doa Sebelum Salam",
+        "desc": "Setelah tasyahud akhir, memohon perlindungan dari siksa Jahannam, siksa kubur, fitnah hidup & mati, serta fitnah Dajjal, lalu berdoa untuk diri sendiri.",
+        "arab": "اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ جَهَنَّمَ وَمِنْ عَذَابِ الْقَبْرِ وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ • اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ • اللَّهُمَّ حَاسِبْنِي حِسَابًا يَسِيرًا",
+        "latin": "ALLAHUMMA INNI A'UUDZUBIKA MIN 'ADZAABI JAHANNAMA WAMIN 'ADZAABIL QABRI WAMIN FITNATIL MAHYAA WAL MAMAAT WAMIN SYARRI FITNATIL MASIIHID DAJJAL",
+        "arti": "Ya Allah, aku berlindung kepada-Mu dari siksa Jahannam, kubur, fitnah hidup dan mati, serta fitnah Dajjal; ampunilah kezalimanku dan hisablah aku dengan hisab yang ringan.",
+        "ref": "HR. Muslim, Ahmad, Al-Hakim [59-61]",
+        "isSnippet": false
+      },
+      {
+        "step": 14,
+        "title": "Salam Penutup Salat",
+        "desc": "Menoleh ke kanan lalu ke kiri hingga terlihat pipi, mengakhiri salat.",
+        "arab": "اَالسَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللهِ",
+        "latin": "Assalamu 'alaikum wa rahmatullah",
+        "arti": "Kesejahteraan dan rahmat Allah semoga tercurah atas kalian.",
+        "ref": "HR. Abu Dawud & Ibnu Khuzaimah [62]",
+        "isSnippet": false
+      }
+    ],
+    "wudu": [
+      {
+        "step": 1,
+        "title": "Niat & Basmalah",
+        "desc": "Niat di dalam hati, lalu membaca basmalah.",
+        "arab": "بِسمِ اللهِ",
+        "latin": "Bismillah",
+        "arti": "Dengan Nama Allah.",
+        "ref": "Arofta TV",
+        "isSnippet": false
+      },
+      {
+        "step": 2,
+        "title": "Membasuh Telapak Tangan",
+        "desc": "Membasuh kedua telapak tangan tiga kali sambil menyelat-nyelat jari-jemari.",
+        "arab": "",
+        "latin": "",
+        "arti": "Sunnah pembuka wudu.",
+        "ref": "Arofta TV",
+        "isSnippet": false
+      },
+      {
+        "step": 3,
+        "title": "Berkumur-kumur",
+        "desc": "Memutar-mutar air di dalam mulut, lalu mengeluarkannya.",
+        "arab": "",
+        "latin": "",
+        "arti": "Membersihkan mulut.",
+        "ref": "Arofta TV",
+        "isSnippet": false
+      },
+      {
+        "step": 4,
+        "title": "Istinsyaq & Istinjar",
+        "desc": "Menghirup air ke hidung dengan tangan kanan lalu mengeluarkannya dengan memegang hidung memakai tangan kiri.",
+        "arab": "",
+        "latin": "",
+        "arti": "Membersihkan hidung.",
+        "ref": "Arofta TV",
+        "isSnippet": false
+      },
+      {
+        "step": 5,
+        "title": "Membasuh Wajah",
+        "desc": "Meratakan air dari tempat tumbuh rambut kepala hingga dagu dan dari telinga ke telinga.",
+        "arab": "",
+        "latin": "",
+        "arti": "Rukun wudu (QS. Al-Ma'idah: 6).",
+        "ref": "Arofta TV",
+        "isSnippet": false
+      },
+      {
+        "step": 6,
+        "title": "Membasuh Kedua Tangan",
+        "desc": "Membasuh kedua tangan berikut siku.",
+        "arab": "",
+        "latin": "",
+        "arti": "Rukun wudu (QS. Al-Ma'idah: 6).",
+        "ref": "Arofta TV",
+        "isSnippet": false
+      },
+      {
+        "step": 7,
+        "title": "Mengusap Kepala & Kedua Telinga",
+        "desc": "Mengusap kepala dari depan ke tengkuk lalu kembali ke depan satu kali, diikuti mengusap kedua telinga dengan sisa air.",
+        "arab": "",
+        "latin": "",
+        "arti": "Mengusap kepala dan telinga.",
+        "ref": "Arofta TV",
+        "isSnippet": false
+      },
+      {
+        "step": 8,
+        "title": "Membasuh Kedua Kaki",
+        "desc": "Membasuh kedua kaki berikut mata kaki sambil menyelat-nyelat jari kaki.",
+        "arab": "",
+        "latin": "",
+        "arti": "Rukun wudu (QS. Al-Ma'idah: 6).",
+        "ref": "Arofta TV",
+        "isSnippet": false
+      },
+      {
+        "step": 9,
+        "title": "Membaca Doa Setelah Wudu",
+        "desc": "Dibaca setelah menyelesaikan wudu secara tertib.",
+        "arab": "أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا اللهُ وَحْدَهُ لَا شَرِيكَ لَهُ وَأَشْهَدُ أَنَّ مُحَمَّدًا عَبْدُه وَرَسُولُهُ, اللَّهُمَّ اجْعَلْنِي مِنَ التَّوَّابِينَ، وَاجْعَلْنِي مِنَ المُتَطَهِّرِينَ",
+        "latin": "Asyhadu an la ilaha illallah wahdahu la syarika lah wa asyhadu anna Muhammadan 'abduhu wa rasuluh, Allahummaj'alni minat tawwabina waj'alni minal mutathahhirin.",
+        "arti": "Aku bersaksi bahwa tidak ada Tuhan yang berhak disembah dengan benar selain Allah Yang Maha Esa, tiada sekutu bagi-Nya. Dan aku bersaksi bahwa Muhammad ﷺ adalah hamba dan Rasul-Nya. Ya Allah, jadikan aku termasuk golongan orang-orang yang bertaubat dan jadikan aku termasuk golongan orang-orang (yang suka) bersuci.",
+        "ref": "Arofta TV",
+        "isSnippet": false
+      }
+    ]
   }
 }
