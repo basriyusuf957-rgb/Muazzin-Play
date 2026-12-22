@@ -801,6 +801,76 @@
       } catch (_) {}
     }
 
+    // =========================================================================
+    // [FEAT] PENJADWALAN NOTIFIKASI / ALARM SALAT (CAPACITOR LOCAL NOTIFICATIONS)
+    // =========================================================================
+    const LocalNotifications =
+      window.Capacitor &&
+      window.Capacitor.Plugins &&
+      window.Capacitor.Plugins.LocalNotifications
+        ? window.Capacitor.Plugins.LocalNotifications
+        : null;
+
+    async function schedulePrayerNotifications() {
+      if (!LocalNotifications) return;
+
+      try {
+        const perm = await LocalNotifications.requestPermissions();
+        if (perm.display !== "granted") {
+          showToast("Izin notifikasi ditolak");
+          return;
+        }
+
+        await LocalNotifications.cancel({
+          notifications: prayerNames.map((_, i) => ({ id: 101 + i })),
+        });
+
+        const list = tzPresets[currentTz].times;
+        const now = new Date();
+        const notifications = [];
+
+        list.forEach(([h, m], i) => {
+          if (prayerModes[i] === 2) return;
+
+          let totalMin = (h * 60 + m + ihtiyat) % 1440;
+          if (totalMin < 0) totalMin += 1440;
+
+          const target = new Date(
+            now.getFullYear(),
+            now.getMonth(),
+            now.getDate(),
+            Math.floor(totalMin / 60),
+            totalMin % 60,
+            0
+          );
+
+          if (target <= now) {
+            target.setDate(target.getDate() + 1);
+          }
+
+          notifications.push({
+            id: 101 + i,
+            title: `Waktu ${prayerNames[i]}`,
+            body: `Telah masuk waktu salat ${prayerNames[i]} (${fmt(h, m)} ${currentTz})`,
+            schedule: { at: target, repeats: true, every: "day", allowWhileIdle: true },
+            sound: prayerModes[i] === 0 ? "default" : undefined,
+          });
+        });
+
+        if (notifications.length > 0) {
+          await LocalNotifications.schedule({ notifications });
+        }
+      } catch (_) {
+        showToast("Gagal menjadwalkan alarm");
+      }
+    }
+
+    const _origRenderPrayers = renderPrayers;
+    renderPrayers = function () {
+      _origRenderPrayers();
+      schedulePrayerNotifications();
+    };
+
     renderPrayers();
     updateCountdown();
     renderZikir();
