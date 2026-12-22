@@ -24,16 +24,17 @@ jobs:
           java-version: 21
 
       - name: Install Capacitor deps
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Prepare www folder
         run: |
-          mkdir -p www
+          mkdir -p www/data
           if [ -f index.html ]; then cp index.html www/index.html; fi
+          if [ -d data ]; then cp -r data/* www/data/; fi
 
       - name: Add & Sync Android
         run: |
-          npx cap add android
+          if [ ! -d android ]; then npx cap add android; fi
           npx cap sync android
 
       - name: Build Debug APK
