@@ -28,9 +28,10 @@ jobs:
 
       - name: Prepare www folder
         run: |
-          mkdir -p www/data
+          mkdir -p www/data www/audio
           if [ -f index.html ]; then cp index.html www/index.html; fi
           if [ -d data ]; then cp -r data/* www/data/; fi
+          if [ -d audio ]; then cp -r audio/* www/audio/; fi
 
       - name: Add & Sync Android
         run: |
