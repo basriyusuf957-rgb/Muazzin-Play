@@ -533,6 +533,11 @@
             <option value="1">+1 menit</option><option value="2">+2 menit</option><option value="3">+3 menit</option>
           </select>
         </div>
+        <!-- [TEMP DEBUG - HAPUS SEBELUM RILIS FINAL / BUILD .AAB] -->
+<div class="setting-row" id="azanPreviewRow">
+  <span>Preview Suara Azan</span>
+  <button class="btn-sm" id="azanPreviewBtn" type="button" onclick="toggleAzanPreview()">Putar</button>
+</div>
       </div>
     </div>
 
@@ -800,6 +805,66 @@
         }
       } catch (_) {}
     }
+    // [TEMP DEBUG - HAPUS SEBELUM RILIS FINAL / BUILD .AAB]
+    const ENABLE_AZAN_PREVIEW = true;
+    let azanAudio = null;
+
+    function syncAzanPreviewRow() {
+      const row = document.getElementById("azanPreviewRow");
+      const btn = document.getElementById("azanPreviewBtn");
+      if (row) row.style.display = ENABLE_AZAN_PREVIEW ? "" : "none";
+      if (!ENABLE_AZAN_PREVIEW) {
+        stopAzanPreview();
+        if (btn) btn.disabled = true;
+      }
+    }
+
+    function stopAzanPreview() {
+      const btn = document.getElementById("azanPreviewBtn");
+      if (azanAudio) {
+        azanAudio.pause();
+        azanAudio.currentTime = 0;
+      }
+      if (btn) btn.textContent = "Putar";
+    }
+
+    function toggleAzanPreview() {
+      if (!ENABLE_AZAN_PREVIEW) return;
+      const btn = document.getElementById("azanPreviewBtn");
+      if (!azanAudio) {
+        azanAudio = new Audio("./audio/azan.mp3");
+        azanAudio.preload = "auto";
+        azanAudio.addEventListener("ended", () => {
+          if (btn) btn.textContent = "Putar";
+        });
+        azanAudio.addEventListener("error", () => {
+          showToast("File audio/azan.mp3 tidak terbaca");
+          azanAudio = null;
+          if (btn) btn.textContent = "Putar";
+        });
+      }
+      if (azanAudio.paused) {
+        azanAudio.currentTime = 0;
+        azanAudio
+          .play()
+          .then(() => {
+            if (btn) btn.textContent = "Stop";
+          })
+          .catch(() => {
+            showToast("Gagal memutar audio azan");
+            if (btn) btn.textContent = "Putar";
+          });
+      } else {
+        stopAzanPreview();
+      }
+    }
+
+    const settingsCloseBtn = document.getElementById("settingsClose");
+    if (settingsCloseBtn) settingsCloseBtn.addEventListener("click", stopAzanPreview);
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stopAzanPreview();
+    });
+    syncAzanPreviewRow();
 
     renderPrayers();
     updateCountdown();
