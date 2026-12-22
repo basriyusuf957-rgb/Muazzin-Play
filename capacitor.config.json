@@ -1,0 +1,8 @@
+{
+  "appId": "com.example.muazzin",
+  "appName": "Muazzin",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}

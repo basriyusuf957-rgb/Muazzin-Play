@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Muazzin — Prototipe Final v1.0</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0F5132;
+      --primary-soft: #E8F1EC;
+      --primary-dark: #0A3A24;
+      --accent: #C5A059;
+      --bg: #F8F9F6;
+      --surface: #FFFFFF;
+      --text: #1F2925;
+      --text-muted: #5C6B64;
+      --border: #E3E8E4;
+      --shadow: 0 6px 20px rgba(15, 81, 50, 0.08);
+    }
+
+    body.dark {
+      --primary: #1B7A4E;
+      --primary-soft: #1F3028;
+      --primary-dark: #0F4B2F;
+      --accent: #D4B06A;
+      --bg: #121816;
+      --surface: #1B2420;
+      --text: #ECF2EE;
+      --text-muted: #98AAA1;
+      --border: #2A3731;
+      --shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: #E4E8E5;
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 12px;
+    }
+    body.dark-outer { background: #0B0F0E; }
+
+    .phone {
+      width: 100%;
+      max-width: 390px;
+      height: 820px;
+      background: var(--bg);
+      border-radius: 34px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.22);
+      border: 6px solid #1E2522;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .topbar {
+      padding: 16px 20px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      background: var(--bg);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--primary);
+    }
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+    .icon-btn:hover { background: var(--primary-soft); }
+
+    .content {
+      flex: 1;
+      overflow-y: auto;
+      padding: 4px 18px 20px;
+    }
+    .content::-webkit-scrollbar { display: none; }
+    .screen { display: none; }
+    .screen.active { display: block; animation: fadeIn 0.18s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .page-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin: 6px 0 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    /* Hero Card */
+    .hero {
+      background: linear-gradient(135deg, #0F5132 0%, #0A3A24 100%);
+      color: #FFFFFF;
+      border-radius: 18px;
+      padding: 18px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .hero-bg-svg {
+      position: absolute;
+      right: -10px;
+      bottom: -14px;
+      width: 170px;
+      height: 170px;
+      opacity: 0.14;
+      pointer-events: none;
+    }
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      position: relative;
+      z-index: 1;
+      margin-bottom: 16px;
+    }
+    .loc-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .sync-btn {
+      background: rgba(255,255,255,0.16);
+      border: 1px solid rgba(255,255,255,0.28);
+      color: #FFFFFF;
+      border-radius: 99px;
+      padding: 3px 8px;
+      font-size: 10.5px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .sync-btn:hover { background: rgba(255,255,255,0.26); }
+    .date-row { font-size: 11.5px; opacity: 0.85; margin-top: 2px; }
+    .sunnah-chip {
+      background: var(--accent);
+      color: #FFFFFF;
+      padding: 4px 10px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+    .next-label { font-size: 12px; opacity: 0.9; position: relative; z-index: 1; }
+    .next-name { font-size: 32px; font-weight: 700; margin: 2px 0; position: relative; z-index: 1; }
+    .countdown {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: #E8CF96;
+      font-variant-numeric: tabular-nums;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Cards & Lists */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 8px 10px;
+    }
+    .prayer-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 10px;
+      border-bottom: 1px solid var(--border);
+      border-radius: 10px;
+    }
+    .prayer-row:last-child { border-bottom: none; }
+    .prayer-row.active-prayer {
+      background: var(--primary-soft);
+      border-bottom: none;
+      margin-bottom: 2px;
+    }
+    .prayer-left { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--primary); }
+    .prayer-name { font-weight: 600; font-size: 14.5px; }
+    .prayer-right { display: flex; align-items: center; gap: 12px; }
+    .prayer-time { font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; }
+    .bell-btn {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--text-muted);
+      display: flex;
+      align-items: center;
+      padding: 2px;
+    }
+    .bell-btn.active { color: var(--primary); }
+    .kemenag-badge {
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 4px 10px;
+      border-radius: 99px;
+    }
+    .hint-text {
+      font-size: 11.5px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 10px 6px 4px;
+    }
+
+    /* Segmented Tabs */
+    .pills {
+      display: flex;
+      background: var(--primary-soft);
+      padding: 4px;
+      border-radius: 12px;
+      margin-bottom: 14px;
+    }
+    .pill {
+      flex: 1;
+      text-align: center;
+      padding: 8px 6px;
+      font-size: 12.5px;
+      font-weight: 600;
+      border-radius: 9px;
+      cursor: pointer;
+      color: var(--primary);
+      border: none;
+      background: transparent;
+      font-family: inherit;
+    }
+    .pill.active { background: var(--primary); color: #FFFFFF; }
+
+    /* Qibla */
+    .qibla-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 18px;
+      text-align: center;
+    }
+    .qibla-deg { font-size: 32px; font-weight: 700; color: var(--primary); margin-top: 8px; }
+    .qibla-sub { font-size: 12.5px; color: var(--text-muted); margin-top: 4px; }
+    .sensor-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 99px;
+      margin: 14px 0;
+    }
+    .helper-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+
+    /* Toggle Switch */
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      font-weight: 500;
+      margin-bottom: 12px;
+    }
+    .switch { position: relative; width: 42px; height: 24px; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background: #CBD3CE;
+      border-radius: 99px;
+      transition: .2s;
+    }
+    .slider:before {
+      position: absolute;
+      content: "";
+      height: 18px;
+      width: 18px;
+      left: 3px;
+      bottom: 3px;
+      background: white;
+      border-radius: 50%;
+      transition: .2s;
+    }
+    input:checked + .slider { background: var(--primary); }
+    input:checked + .slider:before { transform: translateX(18px); }
+
+    /* Zikir Card */
+    .zikir-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      margin-bottom: 12px;
+    }
+    .zikir-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .count-badge {
+      background: #F1E8D5;
+      color: #8A6A28;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 99px;
+    }
+    body.dark .count-badge { background: #3A3222; color: #E2C585; }
+    .arabic {
+      font-family: 'Amiri', serif;
+      font-size: 23px;
+      line-height: 2;
+      text-align: right;
+      direction: rtl;
+      margin-bottom: 8px;
+    }
+    .latin {
+      font-size: 12px;
+      font-style: italic;
+      color: #9C7A34;
+      line-height: 1.45;
+      margin-bottom: 6px;
+    }
+    .translation { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin-bottom: 10px; }
+    .zikir-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+    }
+    .source-txt { font-size: 11px; color: var(--text-muted); }
+    .btn-sm {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 5px 10px;
+      border-radius: 8px;
+      font-size: 11.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .btn-sm.done { background: var(--primary); color: #fff; border-color: var(--primary); }
+
+    /* Guide Card */
+    .guide-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .guide-left { flex: 1; }
+    .guide-title-row { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .step-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .guide-desc { font-size: 12px; color: var(--text-muted); line-height: 1.45; margin-bottom: 8px; }
+    .ref-badge {
+      display: inline-block;
+      font-size: 10.5px;
+      font-weight: 600;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 9px;
+      border-radius: 99px;
+    }
+
+    /* Settings Modal */
+    .modal-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(0,0,0,0.45);
+      display: none;
+      align-items: flex-end;
+      z-index: 20;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      width: 100%;
+      border-radius: 22px 22px 0 0;
+      padding: 20px;
+      border-top: 1px solid var(--border);
+      max-height: 80%;
+      overflow-y: auto;
+    }
+    .setting-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      gap: 10px;
+    }
+    .setting-row:last-child { border-bottom: none; }
+    select {
+      padding: 6px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: absolute;
+      bottom: 78px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1F2925;
+      color: #FFFFFF;
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s;
+      z-index: 30;
+      white-space: nowrap;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      display: flex;
+      justify-content: space-around;
+      padding: 10px 8px 16px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+    }
+    .nav-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      cursor: pointer;
+      padding: 2px 12px;
+    }
+    .nav-btn.active { color: var(--primary); }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <!-- Topbar -->
+    <div class="topbar">
+      <div class="brand">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <span>Muazzin</span>
+      </div>
+      <div style="display:flex; gap:6px;">
+        <button class="icon-btn" id="themeToggle" title="Mode Gelap/Terang">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor"/></svg>
+        </button>
+        <button class="icon-btn" id="settingsOpen" title="Pengaturan">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+      <!-- 1. BERANDA -->
+      <section class="screen active" id="screen-home">
+        <div class="hero">
+          <svg class="hero-bg-svg" viewBox="0 0 120 120" fill="none" stroke="white" stroke-width="2">
+            <path d="M20 115V70C20 50 45 45 60 22C75 45 100 50 100 70V115"/>
+            <path d="M40 115V80C40 65 52 60 60 50C68 60 80 65 80 80V115"/>
+          </svg>
+          <div class="hero-top">
+            <div>
+              <div class="loc-row">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <span id="locLabel">Mamuju • WITA (UTC+8)</span>
+              </div>
+              <div class="date-row">Selasa, 12 Rajab 1448 H</div>
+              <button class="sync-btn" onclick="syncLocation()">
+                <span>↻</span> Sinkronkan Lokasi
+              </button>
+            </div>
+            <div class="sunnah-chip" id="sunnahChip">Zikir Pagi</div>
+          </div>
+          <div class="next-label">Menuju waktu salat berikutnya</div>
+          <div class="next-name" id="nextPrayerName">Dzuhur</div>
+          <div class="countdown" id="countdownTimer">Dalam 06:24:00</div>
+        </div>
+
+        <div class="page-title">
+          <span>Jadwal Salat Hari Ini</span>
+          <span class="kemenag-badge" id="methodBadge">Kemenag RI</span>
+        </div>
+
+        <div class="card">
+          <div id="prayerList"></div>
+          <div class="hint-text">Ketuk ikon lonceng untuk beralih mode: Azan → Getar → Senyap</div>
+        </div>
+      </section>
+
+      <!-- 2. KIBLAT -->
+      <section class="screen" id="screen-qibla">
+        <div class="page-title"><span>Arah Kiblat</span></div>
+        <div class="qibla-card">
+          <svg width="240" height="240" viewBox="0 0 240 240">
+            <circle cx="120" cy="120" r="96" fill="none" stroke="#CBD3CE" stroke-width="2"/>
+            <circle cx="120" cy="120" r="56" fill="#F3EDE0" stroke="#DCE5DE" stroke-width="1.5"/>
+            <circle cx="120" cy="120" r="38" fill="#E8F1EC" stroke="#0F5132" stroke-opacity="0.18" stroke-width="1.5"/>
+            <text x="120" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">U</text>
+            <text x="120" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">S</text>
+            <text x="10" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">B</text>
+            <text x="230" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">T</text>
+            <g transform="translate(36, 40) rotate(-32)">
+              <rect x="0" y="0" width="16" height="16" rx="2" fill="#1F2925"/>
+              <line x1="0" y1="5" x2="16" y2="5" stroke="#C5A059" stroke-width="2.5"/>
+            </g>
+            <g transform="rotate(-48 120 120)">
+              <polygon points="120,42 111,120 129,120" fill="#0F5132"/>
+              <polygon points="120,198 111,120 129,120" fill="#C5A059"/>
+              <circle cx="120" cy="120" r="6" fill="#FFFFFF"/>
+            </g>
+          </svg>
+          <div class="qibla-deg">292°</div>
+          <div class="qibla-sub" id="qiblaSub">Barat Laut • WITA ke Makkah (~8.980 km)</div>
+          <div class="sensor-pill">
+            <span style="width:7px; height:7px; border-radius:50%; background:#0F5132;"></span>
+            <span>Sensor Akurat</span>
+          </div>
+          <p class="helper-note">Jika arah terasa meleset, jauhkan HP dari benda logam lalu gerakkan membentuk angka 8 untuk kalibrasi.</p>
+        </div>
+      </section>
+
+      <!-- 3. ZIKIR -->
+      <section class="screen" id="screen-zikir">
+        <div class="page-title"><span>Zikir Sesuai Sunnah</span></div>
+        <div class="pills">
+          <button class="pill active" onclick="setZikirTab('pagi', this)">Pagi</button>
+          <button class="pill" onclick="setZikirTab('petang', this)">Petang</button>
+          <button class="pill" onclick="setZikirTab('salat', this)">Setelah Salat</button>
+        </div>
+        <div class="toggle-row">
+          <span>Tampilkan teks Latin</span>
+          <label class="switch">
+            <input type="checkbox" id="toggleLatin" checked onchange="renderZikir()">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div id="zikirContainer"></div>
+      </section>
+
+      <!-- 4. PANDUAN -->
+      <section class="screen" id="screen-guide">
+        <div class="page-title"><span>Panduan Ibadah</span></div>
+        <div class="pills">
+          <button class="pill active" onclick="setGuideTab('salat', this)">Sifat Salat Nabi ﷺ</button>
+          <button class="pill" onclick="setGuideTab('wudu', this)">Tata Cara Wudu</button>
+        </div>
+        <div id="guideContainer"></div>
+      </section>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal-backdrop" id="settingsModal">
+      <div class="modal">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <strong style="font-size:15px;">Pengaturan</strong>
+          <button class="btn-sm" id="settingsClose">Tutup</button>
+        </div>
+        <div class="setting-row">
+          <span>Zona Waktu (Fallback Offline)</span>
+          <select id="tzSelect" onchange="updateTimezone()">
+            <option value="WIB">WIB (UTC+7)</option>
+            <option value="WITA" selected>WITA (UTC+8)</option>
+            <option value="WIT">WIT (UTC+9)</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>Kunci Lokasi Manual</span>
+          <label class="switch">
+            <input type="checkbox" id="lockLocToggle" onchange="showToast(this.checked ? 'Lokasi dikunci manual' : 'Auto-detect saat buka aktif')">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span>Metode Hisab</span>
+          <select id="methodSelect" onchange="document.getElementById('methodBadge').textContent=this.value">
+            <option value="Kemenag RI" selected>Kemenag RI</option>
+            <option value="Umm al-Qura">Umm al-Qura</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>Koreksi Waktu (Ihtiyat)</span>
+          <select id="ihtiyatSelect" onchange="updateIhtiyat()">
+            <option value="-3">-3 menit</option>
+            <option value="-2">-2 menit</option>
+            <option value="-1">-1 menit</option>
+            <option value="0" selected>0 menit (Standar)</option>
+            <option value="1">+1 menit</option>
+            <option value="2">+2 menit</option>
+            <option value="3">+3 menit</option>
+          </select>
+        </div>
+        <div class="setting-row">
+          <span>Pengingat Pra-Azan (10 menit)</span>
+          <label class="switch">
+            <input type="checkbox" checked onchange="showToast(this.checked ? 'Pra-azan 10 menit aktif' : 'Pra-azan dimatikan')">
+            <span class="slider"></span>
+          </label>
+        </div>
+        <div class="setting-row">
+          <span>Suara Azan Offline</span>
+          <span style="font-size:12px; color:var(--primary); font-weight:600;">Reguler + Subuh</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="toast" id="toast">Lokasi disinkronkan</div>
+
+    <!-- Bottom Nav -->
+    <nav class="bottom-nav">
+      <button class="nav-btn active" onclick="switchScreen('home', this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3l9 8h-3v9h-5v-6h-2v6H6v-9H3l9-8z"/></svg>
+        <span>Beranda</span>
+      </button>
+      <button class="nav-btn" onclick="switchScreen('qibla', this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76" fill="none"/></svg>
+        <span>Kiblat</span>
+      </button>
+      <button class="nav-btn" onclick="switchScreen('zikir', this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+        <span>Zikir</span>
+      </button>
+      <button class="nav-btn" onclick="switchScreen('guide', this)">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg>
+        <span>Panduan</span>
+      </button>
+    </nav>
+  </div>
+
+  <script>
+    const tzPresets = {
+      WIB: { label: "Jakarta • WIB (UTC+7)", sub: "Barat Laut • WIB ke Makkah (~7.920 km)", times: [ [4,22],[5,41],[11,55],[15,20],[18,5],[19,19] ] },
+      WITA: { label: "Mamuju • WITA (UTC+8)", sub: "Barat Laut • WITA ke Makkah (~8.980 km)", times: [ [4,42],[6,2],[12,6],[15,28],[18,10],[19,23] ] },
+      WIT: { label: "Jayapura • WIT (UTC+9)", sub: "Barat Laut • WIT ke Makkah (~10.500 km)", times: [ [4,15],[5,36],[11,48],[15,12],[17,56],[19,10] ] }
+    };
+
+    const prayerNames = ["Subuh", "Syuruq", "Dzuhur", "Ashar", "Maghrib", "Isya"];
+    let currentTz = "WITA";
+    let prayerModes = [0, 2, 0, 0, 0, 0];
+    let ihtiyat = 0;
+
+    const bellSvg = (mode) => {
+      if (mode === 0) return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>`;
+      if (mode === 1) return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="6" y="4" width="12" height="16" rx="2"/><path d="M2 8v8M22 8v8"/></svg>`;
+      return `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13.73 21a2 2 0 0 1-3.46 0M18.63 13A17.89 17.89 0 0 1 18 8M6.26 6.26A5.86 5.86 0 0 0 6 8c0 7-3 9-3 9h14M18 8a6 6 0 0 0-9.33-5M1 1l22 22"/></svg>`;
+    };
+
+    function fmt(h, m) {
+      let total = h * 60 + m + ihtiyat;
+      if (total < 0) total += 1440;
+      return `${String(Math.floor(total/60)%24).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`;
+    }
+
+    function renderPrayers() {
+      const list = tzPresets[currentTz].times;
+      const now = new Date();
+      const nowMin = now.getHours() * 60 + now.getMinutes();
+      let nextIdx = list.findIndex(([h, m]) => (h * 60 + m + ihtiyat) > nowMin);
+      if (nextIdx === -1) nextIdx = 0;
+
+      document.getElementById('nextPrayerName').textContent = prayerNames[nextIdx];
+      document.getElementById('prayerList').innerHTML = list.map(([h, m], i) => `
+        <div class="prayer-row ${i === nextIdx ? 'active-prayer' : ''}">
+          <div class="prayer-left">
+            ${i === nextIdx ? '<span class="dot"></span>' : ''}
+            <span class="prayer-name">${prayerNames[i]}</span>
+          </div>
+          <div class="prayer-right">
+            <span class="prayer-time">${fmt(h, m)}</span>
+            <button class="bell-btn ${i === nextIdx ? 'active' : ''}" onclick="prayerModes[${i}]=(prayerModes[${i}]+1)%3; renderPrayers();">${bellSvg(prayerModes[i])}</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function updateTimezone() {
+      currentTz = document.getElementById('tzSelect').value;
+      document.getElementById('locLabel').textContent = tzPresets[currentTz].label;
+      document.getElementById('qiblaSub').textContent = tzPresets[currentTz].sub;
+      renderPrayers();
+      showToast(`Zona waktu diubah ke ${currentTz}`);
+    }
+
+    function syncLocation() {
+      const locked = document.getElementById('lockLocToggle').checked;
+      if (locked) {
+        showToast('Lokasi sedang dikunci manual');
+      } else {
+        showToast('Lokasi & jadwal salat diperbarui');
+        renderPrayers();
+      }
+    }
+
+    function updateIhtiyat() {
+      ihtiyat = parseInt(document.getElementById('ihtiyatSelect').value, 10);
+      renderPrayers();
+      showToast(`Ihtiyat diatur ${ihtiyat > 0 ? '+' : ''}${ihtiyat} menit`);
+    }
+
+    function updateCountdown() {
+      const list = tzPresets[currentTz].times;
+      const now = new Date();
+      let targetIdx = list.findIndex(([h, m]) => {
+        const t = new Date();
+        t.setHours(h, m + ihtiyat, 0, 0);
+        return t > now;
+      });
+      let target = new Date();
+      if (targetIdx === -1) {
+        targetIdx = 0;
+        target.setDate(target.getDate() + 1);
+      }
+      target.setHours(list[targetIdx][0], list[targetIdx][1] + ihtiyat, 0, 0);
+      const diff = Math.max(0, Math.floor((target - now) / 1000));
+      document.getElementById('countdownTimer').textContent =
+        `Dalam ${String(Math.floor(diff/3600)).padStart(2,'0')}:${String(Math.floor((diff%3600)/60)).padStart(2,'0')}:${String(diff%60).padStart(2,'0')}`;
+    }
+    setInterval(updateCountdown, 1000);
+
+    const zikirData = {
+      pagi: [
+        { title: "Ayat Kursi", count: "1x", source: "HR. Al-Hakim (Sahih)", arab: "اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ...", latin: "Allāhu lā ilāha illā huwal-ḥayyul-qayyūm...", arti: "Allah, tidak ada sesembahan yang berhak disembah selain Dia Yang Hidup kekal..." },
+        { title: "Sayyidul Istighfar", count: "1x", source: "HR. Bukhari no. 6306", arab: "اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ خَلَقْتَنِي وَأَنَا عَبْدُكَ...", latin: "Allāhumma anta rabbī lā ilāha illā anta, khalaqtanī wa ana 'abduka...", arti: "Ya Allah, Engkau adalah Rabbku, tidak ada sesembahan yang berhak disembah selain Engkau..." },
+        { title: "Zikir Memasuki Pagi", count: "1x", source: "HR. Muslim no. 2723", arab: "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ", latin: "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, wal-ḥamdu lillāh.", arti: "Kami telah memasuki waktu pagi dan kerajaan hanya milik Allah, segala puji bagi Allah." }
+      ],
+      petang: [
+        { title: "Zikir Memasuki Petang", count: "1x", source: "HR. Muslim no. 2723", arab: "أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ", latin: "Amsainā wa amsal-mulku lillāh, wal-ḥamdu lillāh.", arti: "Kami telah memasuki waktu petang dan kerajaan hanya milik Allah, segala puji bagi Allah." },
+        { title: "Perlindungan di Waktu Petang", count: "3x", source: "HR. Muslim no. 2709", arab: "أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ", latin: "A'ūżu bikalimātillāhit-tāmmāti min syarri mā khalaq.", arti: "Aku berlindung dengan kalimat-kalimat Allah yang sempurna dari kejahatan makhluk yang Dia ciptakan." }
+      ],
+      salat: [
+        { title: "Istighfar & Salam", count: "3x", source: "HR. Muslim no. 591", arab: "أَسْتَغْفِرُ اللَّهَ (٣×) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ", latin: "Astaghfirullāh (3x). Allāhumma antas-salām wa minkas-salām.", arti: "Aku memohon ampun kepada Allah (3x). Ya Allah, Engkau Maha Sejahtera, dari-Mu kesejahteraan." },
+        { title: "Tasbih, Tahmid, Takbir", count: "33x", source: "HR. Muslim no. 597", arab: "سُبْحَانَ اللَّهِ • الْحَمْدُ لِلَّهِ • اللَّهُ أَكْبَرُ", latin: "Subḥānallāh (33x) • Alḥamdulillāh (33x) • Allāhu Akbar (33x).", arti: "Mahasuci Allah, segala puji bagi Allah, Allah Mahabesar." }
+      ]
+    };
+    let currentZikirTab = 'pagi';
+    function setZikirTab(tab, el) {
+      currentZikirTab = tab;
+      el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderZikir();
+    }
+    function renderZikir() {
+      const showLatin = document.getElementById('toggleLatin').checked;
+      document.getElementById('zikirContainer').innerHTML = zikirData[currentZikirTab].map(z => `
+        <div class="zikir-card">
+          <div class="zikir-head">
+            <strong style="font-size:14px;">${z.title}</strong>
+            <span class="count-badge">${z.count}</span>
+          </div>
+          <div class="arabic">${z.arab}</div>
+          ${showLatin ? `<div class="latin">${z.latin}</div>` : ''}
+          <div class="translation">${z.arti}</div>
+          <div class="zikir-foot">
+            <span class="source-txt">${z.source}</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn-sm" onclick="showToast('Memutar audio (streaming + cache)')">▶ Audio</button>
+              <button class="btn-sm" onclick="this.classList.toggle('done'); this.textContent=this.classList.contains('done')?'✓ Selesai':'Tandai';">Tandai</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    const poseSvgs = {
+      takbir: `<svg width="60" height="80" viewBox="0 0 64 84" fill="none" stroke="#1F2925" stroke-width="1.6"><circle cx="32" cy="18" r="8" fill="#E8F1EC"/><path d="M24 14C24 9 40 9 40 14" fill="#FFFFFF"/><path d="M22 30H42L44 58H20L22 30Z" fill="#E8F1EC"/><path d="M21 58H43L44 74H20L21 58Z" fill="#9BB3A5"/><path d="M22 32L14 42L12 24" stroke-linecap="round"/><path d="M42 32L50 42L52 24" stroke-linecap="round"/><path d="M26 74V80M38 74V80" stroke-linecap="round"/></svg>`,
+      sedekap: `<svg width="60" height="80" viewBox="0 0 64 84" fill="none" stroke="#1F2925" stroke-width="1.6"><circle cx="32" cy="18" r="8" fill="#E8F1EC"/><path d="M24 14C24 9 40 9 40 14" fill="#FFFFFF"/><path d="M22 30H42L44 58H20L22 30Z" fill="#E8F1EC"/><path d="M21 58H43L44 74H20L21 58Z" fill="#9BB3A5"/><path d="M22 32L24 44H40L42 32" stroke-linecap="round"/><path d="M26 74V80M38 74V80" stroke-linecap="round"/></svg>`,
+      rukuk: `<svg width="64" height="68" viewBox="0 0 68 72" fill="none" stroke="#1F2925" stroke-width="1.6"><circle cx="48" cy="24" r="7" fill="#E8F1EC"/><path d="M44 19C49 17 55 21 55 25" fill="#FFFFFF"/><path d="M16 32C16 26 24 22 40 24L38 38H20Z" fill="#E8F1EC"/><path d="M16 36H28V56H16Z" fill="#9BB3A5"/><path d="M36 32L32 50" stroke-linecap="round"/><path d="M20 56V64M26 56V64" stroke-linecap="round"/></svg>`
+    };
+
+    const guideData = {
+      salat: [
+        { step: 1, title: "Takbiratul Ihram", desc: "Menghadap kiblat, mengangkat kedua tangan sejajar bahu atau daun telinga, mengucapkan \"Allahu Akbar\".", ref: "HR. Bukhari & Muslim", svg: poseSvgs.takbir },
+        { step: 2, title: "Doa Istiftah & Al-Fatihah", desc: "Meletakkan tangan kanan di atas punggung tangan kiri di dada, membaca doa istiftah lalu Surah Al-Fatihah.", ref: "HR. Muslim & Bukhari", svg: poseSvgs.sedekap },
+        { step: 3, title: "Rukuk dengan Tuma'ninah", desc: "Membungkuk hingga punggung lurus sejajar kepala, kedua telapak tangan memegang lutut, membaca \"Subhana Rabbiyal 'Azhim\".", ref: "HR. Abu Daud", svg: poseSvgs.rukuk },
+        { step: 4, title: "I'tidal & Sujud", desc: "Bangkit dari rukuk membaca \"Sami'allahu liman hamidah\", lalu sujud dengan tujuh anggota badan menyentuh lantai.", ref: "HR. Bukhari & Muslim", svg: "" }
+      ],
+      wudu: [
+        { step: 1, title: "Niat & Membaca Bismillah", desc: "Berniat dalam hati lalu membaca 'Bismillah' sebelum membasuh kedua telapak tangan 3x.", ref: "HR. Bukhari", svg: "" },
+        { step: 2, title: "Berkumur & Istinsyaq", desc: "Berkumur dan menghirup air ke hidung lalu mengeluarkannya sebanyak 3x.", ref: "HR. Bukhari & Muslim", svg: "" },
+        { step: 3, title: "Membasuh Wajah & Tangan", desc: "Membasuh seluruh wajah 3x, kemudian kedua tangan hingga siku 3x dimulai dari kanan.", ref: "QS. Al-Ma'idah: 6", svg: "" },
+        { step: 4, title: "Mengusap Kepala & Kaki", desc: "Mengusap kepala dari depan ke belakang lalu kembali ke depan (1x) termasuk telinga, kemudian membasuh kedua kaki hingga mata kaki 3x.", ref: "HR. Bukhari & Muslim", svg: "" }
+      ]
+    };
+    let currentGuideTab = 'salat';
+    function setGuideTab(tab, el) {
+      currentGuideTab = tab;
+      el.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+      el.classList.add('active');
+      renderGuide();
+    }
+    function renderGuide() {
+      document.getElementById('guideContainer').innerHTML = guideData[currentGuideTab].map(g => `
+        <div class="guide-card">
+          <div class="guide-left">
+            <div class="guide-title-row">
+              <div class="step-num">${g.step}</div>
+              <strong style="font-size:13.5px;">${g.title}</strong>
+            </div>
+            <p class="guide-desc">${g.desc}</p>
+            <span class="ref-badge">${g.ref}</span>
+          </div>
+          ${g.svg ? `<div>${g.svg}</div>` : ''}
+        </div>
+      `).join('');
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 2000);
+    }
+
+    function switchScreen(id, btn) {
+      document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+      document.getElementById(`screen-${id}`).classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    document.getElementById('themeToggle').onclick = () => {
+      document.body.classList.toggle('dark');
+      document.body.classList.toggle('dark-outer');
+    };
+    document.getElementById('settingsOpen').onclick = () => document.getElementById('settingsModal').classList.add('open');
+    document.getElementById('settingsClose').onclick = () => document.getElementById('settingsModal').classList.remove('open');
+
+    renderPrayers();
+    updateCountdown();
+    renderZikir();
+    renderGuide();
+  </script>
+</body>
+</html>

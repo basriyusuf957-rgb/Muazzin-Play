@@ -1,0 +1,15 @@
+{
+  "name": "muazzin-play",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "cap:init": "cap init Muazzin com.example.muazzin --web-dir www",
+    "cap:android": "cap add android",
+    "cap:sync": "cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/core": "^7.0.0",
+    "@capacitor/cli": "^7.0.0",
+    "@capacitor/android": "^7.0.0"
+  }
+}
