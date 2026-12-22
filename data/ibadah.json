@@ -1,0 +1,22 @@
+{
+  "zikir": {
+    "pagi": [
+      {
+        "id": "p6",
+        "title": "Memasuki Waktu Pagi",
+        "target": 1,
+        "source": "HR. Muslim no. 2723",
+        "arab": "أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+        "latin": "Ashbahna wa ashbahal mulku lillah, walhamdulillah, la ilaha illallah wahdahu la syarika lah, lahul mulku wa lahul hamdu wa huwa 'ala kulli syai'in qadir",
+        "arti": "Kami memasuki pagi dan kerajaan milik Allah, segala puji bagi Allah.",
+        "isSnippet": false
+      }
+    ],
+    "petang": [],
+    "salat": []
+  },
+  "guide": {
+    "salat": [],
+    "wudu": []
+  }
+}
