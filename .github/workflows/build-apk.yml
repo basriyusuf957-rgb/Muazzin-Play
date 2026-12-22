@@ -2,7 +2,7 @@ name: Build Muazzin Capacitor APK
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, feat/azan-sound ]
   workflow_dispatch:
 
 jobs:
@@ -35,12 +35,21 @@ jobs:
 
       - name: Add & Sync Android
         run: |
-          if [ ! -d android ]; then npx cap add android; fi
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
           npx cap sync android
+
+      - name: Copy azan audio to Android raw resources
+        run: |
+          mkdir -p android/app/src/main/res/raw
+          if [ -f audio/azan.mp3 ]; then
+            cp audio/azan.mp3 android/app/src/main/res/raw/azan.mp3
+          fi
 
       - name: Build Debug APK
         working-directory: android
-        run: chmod +x gradlew && ./gradlew assembleDebug
+        run: ./gradlew assembleDebug
 
       - name: Upload APK Artifact
         uses: actions/upload-artifact@v4
