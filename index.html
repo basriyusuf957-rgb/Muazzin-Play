@@ -248,7 +248,9 @@
       border-radius: 99px;
       margin: 14px 0;
     }
-    .helper-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; }
+    .sensor-dot { width: 7px; height: 7px; border-radius: 50%; background: #C5A059; }
+    .sensor-dot.active { background: #0F5132; }
+    .helper-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-top: 8px; }
 
     .toggle-row {
       display: flex;
@@ -453,15 +455,21 @@
             <text x="120" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">S</text>
             <text x="10" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">B</text>
             <text x="230" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">T</text>
-            <g transform="rotate(-48 120 120)">
+            <g id="compassNeedle" transform="rotate(-48 120 120)">
               <polygon points="120,42 111,120 129,120" fill="#0F5132"/>
               <polygon points="120,198 111,120 129,120" fill="#C5A059"/>
               <circle cx="120" cy="120" r="6" fill="#FFFFFF"/>
             </g>
           </svg>
-          <div class="qibla-deg">292°</div>
+          <div class="qibla-deg" id="qiblaDeg">292°</div>
           <div class="qibla-sub" id="qiblaSub">Barat Laut • WITA ke Makkah (~8.980 km)</div>
-          <div class="sensor-pill"><span style="width:7px; height:7px; border-radius:50%; background:#0F5132;"></span><span>Sensor Akurat</span></div>
+          <div class="sensor-pill">
+            <span class="sensor-dot" id="sensorDot"></span>
+            <span id="sensorStatus">Menunggu sensor...</span>
+          </div>
+          <div>
+            <button class="btn-sm" type="button" onclick="enableCompassSensor()">Aktifkan / Kalibrasi Kompas</button>
+          </div>
           <p class="helper-note">Jauhkan HP dari benda logam lalu gerakkan membentuk angka 8 untuk kalibrasi kompas.</p>
         </div>
       </section>
@@ -534,6 +542,10 @@
           </select>
         </div>
         <div class="setting-row">
+          <span>Sinkronkan Ulang Alarm</span>
+          <button class="btn-sm" type="button" onclick="syncAlarmSchedule()">Jadwalkan Ulang</button>
+        </div>
+        <div class="setting-row">
           <span>Uji Notifikasi Suara Azan</span>
           <button class="btn-sm" type="button" onclick="testAzanNotification()">Test Suara Azan</button>
         </div>
@@ -564,12 +576,25 @@
 
   <script>
     const tzPresets = {
-      WIB: { label: "Jakarta • WIB (UTC+7)", sub: "Barat Laut • WIB ke Makkah (~7.920 km)", times: [[4,38],[5,56],[11,59],[15,24],[18,12],[19,26]] },
-      WITA: { label: "Mamuju • WITA (UTC+8)", sub: "Barat Laut • WITA ke Makkah (~8.980 km)", times: [[4,32],[5,54],[12,5],[15,26],[18,13],[19,28]] },
-      WIT: { label: "Jayapura • WIT (UTC+9)", sub: "Barat Laut • WIT ke Makkah (~10.500 km)", times: [[4,24],[5,44],[11,52],[15,16],[18,2],[19,16]] }
+      WIB: { label: "Jakarta • WIB (UTC+7)", sub: "Barat Laut • WIB ke Makkah (~7.920 km)", qibla: 295, times: [[4,38],[5,56],[11,59],[15,24],[18,12],[19,26]] },
+      WITA: { label: "Mamuju • WITA (UTC+8)", sub: "Barat Laut • WITA ke Makkah (~8.980 km)", qibla: 292, times: [[4,32],[5,54],[12,5],[15,26],[18,13],[19,28]] },
+      WIT: { label: "Jayapura • WIT (UTC+9)", sub: "Barat Laut • WIT ke Makkah (~10.500 km)", qibla: 292, times: [[4,24],[5,44],[11,52],[15,16],[18,2],[19,16]] }
     };
     const prayerNames = ["Subuh", "Syuruq", "Dzuhur", "Ashar", "Maghrib", "Isya"];
-    let currentTz = "WITA", prayerModes = [0, 2, 0, 0, 0, 0], ihtiyat = 0;
+    const MODES_STORAGE_KEY = "muazzin_prayer_modes_v1";
+    const TZ_STORAGE_KEY = "muazzin_tz_v1";
+    const IHTIYAT_STORAGE_KEY = "muazzin_ihtiyat_v1";
+
+    let currentTz = localStorage.getItem(TZ_STORAGE_KEY) || "WITA";
+    if (!tzPresets[currentTz]) currentTz = "WITA";
+
+    let prayerModes = [0, 2, 0, 0, 0, 0];
+    try {
+      const savedModes = JSON.parse(localStorage.getItem(MODES_STORAGE_KEY) || "null");
+      if (Array.isArray(savedModes) && savedModes.length === 6) prayerModes = savedModes;
+    } catch (_) {}
+
+    let ihtiyat = parseInt(localStorage.getItem(IHTIYAT_STORAGE_KEY) || "0", 10) || 0;
 
     const todayKey = new Date().toISOString().slice(0, 10);
     const counters = JSON.parse(localStorage.getItem("muazzin_zikir_" + todayKey) || "{}");
@@ -581,6 +606,12 @@
       if (total < 0) total += 1440;
       return `${String(Math.floor(total/60)).padStart(2,'0')}:${String(total%60).padStart(2,'0')}`;
     };
+
+    function cyclePrayerMode(index) {
+      prayerModes[index] = (prayerModes[index] + 1) % 3;
+      localStorage.setItem(MODES_STORAGE_KEY, JSON.stringify(prayerModes));
+      renderPrayers();
+    }
 
     function renderPrayers() {
       const list = tzPresets[currentTz].times;
@@ -594,16 +625,23 @@
           <div class="prayer-left">${i === nextIdx ? '<span class="dot"></span>' : ''}<span class="prayer-name">${prayerNames[i]}</span></div>
           <div class="prayer-right">
             <span class="prayer-time">${fmt(h, m)}</span>
-            <button class="bell-btn ${i === nextIdx ? 'active' : ''}" onclick="prayerModes[${i}]=(prayerModes[${i}]+1)%3; renderPrayers();">${bellSvg(prayerModes[i])}</button>
+            <button class="bell-btn ${prayerModes[i] !== 2 ? 'active' : ''}" onclick="cyclePrayerMode(${i})">${bellSvg(prayerModes[i])}</button>
           </div>
         </div>
       `).join('');
     }
 
+    function syncQiblaMeta() {
+      const preset = tzPresets[currentTz];
+      document.getElementById('locLabel').textContent = preset.label;
+      document.getElementById('qiblaSub').textContent = preset.sub;
+      document.getElementById('qiblaDeg').textContent = `${preset.qibla}°`;
+    }
+
     function updateTimezone() {
       currentTz = document.getElementById('tzSelect').value;
-      document.getElementById('locLabel').textContent = tzPresets[currentTz].label;
-      document.getElementById('qiblaSub').textContent = tzPresets[currentTz].sub;
+      localStorage.setItem(TZ_STORAGE_KEY, currentTz);
+      syncQiblaMeta();
       renderPrayers();
       updateCountdown();
       showToast(`Zona waktu diubah ke ${currentTz}`);
@@ -636,6 +674,7 @@
 
     function updateIhtiyat() {
       ihtiyat = parseInt(document.getElementById('ihtiyatSelect').value, 10);
+      localStorage.setItem(IHTIYAT_STORAGE_KEY, String(ihtiyat));
       renderPrayers();
       updateCountdown();
       showToast(`Ihtiyat diatur ${ihtiyat > 0 ? '+' : ''}${ihtiyat} menit`);
@@ -776,6 +815,7 @@
       document.getElementById('screen-' + id).classList.add('active');
       document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
+      if (id === 'qibla') enableCompassSensor(true);
     }
 
     document.getElementById('themeToggle').onclick = () => {
@@ -806,6 +846,64 @@
     }
 
     // =========================================================================
+    // [FEAT] KOMPAS KIBLAT (DEVICE ORIENTATION + FALLBACK)
+    // =========================================================================
+    let compassAttached = false;
+    let compassActive = false;
+
+    function updateCompassNeedle(heading) {
+      const qibla = tzPresets[currentTz].qibla;
+      const delta = (qibla - heading + 360) % 360;
+      const signed = delta > 180 ? delta - 360 : delta;
+      const needle = document.getElementById('compassNeedle');
+      if (needle) needle.setAttribute('transform', `rotate(${signed.toFixed(1)} 120 120)`);
+      const dot = document.getElementById('sensorDot');
+      const label = document.getElementById('sensorStatus');
+      if (dot) dot.classList.add('active');
+      if (label) label.textContent = `Sensor aktif (${Math.round(heading)}°)`;
+    }
+
+    function handleOrientationEvent(e) {
+      let heading = null;
+      if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
+        heading = e.webkitCompassHeading;
+      } else if (e.absolute && typeof e.alpha === "number") {
+        heading = (360 - e.alpha) % 360;
+      } else if (typeof e.alpha === "number") {
+        heading = (360 - e.alpha) % 360;
+      }
+      if (heading === null || Number.isNaN(heading)) return;
+      compassActive = true;
+      updateCompassNeedle(heading);
+    }
+
+    async function enableCompassSensor(silent = false) {
+      try {
+        if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
+          const perm = await DeviceOrientationEvent.requestPermission();
+          if (perm !== "granted") {
+            if (!silent) showToast("Izin sensor kompas ditolak");
+            return;
+          }
+        }
+        if (!compassAttached) {
+          window.addEventListener("deviceorientationabsolute", handleOrientationEvent, true);
+          window.addEventListener("deviceorientation", handleOrientationEvent, true);
+          compassAttached = true;
+        }
+        setTimeout(() => {
+          if (!compassActive) {
+            const label = document.getElementById('sensorStatus');
+            if (label) label.textContent = "Sensor tidak terdeteksi (statis)";
+            if (!silent) showToast("Sensor kompas tidak tersedia di perangkat ini");
+          }
+        }, 1200);
+      } catch (_) {
+        if (!silent) showToast("Gagal mengaktifkan kompas");
+      }
+    }
+
+    // =========================================================================
     // [FEAT] PENJADWALAN NOTIFIKASI / ALARM SALAT (CAPACITOR LOCAL NOTIFICATIONS)
     // =========================================================================
     const AZAN_CHANNEL_ID = "azan_channel_v1";
@@ -816,6 +914,13 @@
       window.Capacitor.Plugins &&
       window.Capacitor.Plugins.LocalNotifications
         ? window.Capacitor.Plugins.LocalNotifications
+        : null;
+
+    const CapacitorApp =
+      window.Capacitor &&
+      window.Capacitor.Plugins &&
+      window.Capacitor.Plugins.App
+        ? window.Capacitor.Plugins.App
         : null;
 
     async function ensureAzanChannels() {
@@ -871,8 +976,11 @@
       }
     }
 
-    async function schedulePrayerNotifications() {
-      if (!LocalNotifications) return;
+    async function schedulePrayerNotifications(notifyUser = false) {
+      if (!LocalNotifications) {
+        if (notifyUser) showToast("Alarm hanya aktif di APK HP");
+        return;
+      }
 
       try {
         const perm = await LocalNotifications.requestPermissions();
@@ -924,17 +1032,43 @@
         if (notifications.length > 0) {
           await LocalNotifications.schedule({ notifications });
         }
+        if (notifyUser) showToast("Jadwal alarm azan diperbarui");
       } catch (_) {
         showToast("Gagal menjadwalkan alarm");
       }
     }
 
+    function syncAlarmSchedule() {
+      renderPrayers();
+      updateCountdown();
+      schedulePrayerNotifications(true);
+    }
+
     const _origRenderPrayers = renderPrayers;
     renderPrayers = function () {
       _origRenderPrayers();
-      schedulePrayerNotifications();
+      schedulePrayerNotifications(false);
     };
 
+    document.addEventListener("visibilitychange", () => {
+      if (document.visibilityState === "visible") {
+        renderPrayers();
+        updateCountdown();
+      }
+    });
+
+    if (CapacitorApp && typeof CapacitorApp.addListener === "function") {
+      CapacitorApp.addListener("appStateChange", ({ isActive }) => {
+        if (isActive) {
+          renderPrayers();
+          updateCountdown();
+        }
+      });
+    }
+
+    document.getElementById('tzSelect').value = currentTz;
+    document.getElementById('ihtiyatSelect').value = String(ihtiyat);
+    syncQiblaMeta();
     renderPrayers();
     updateCountdown();
     renderZikir();
