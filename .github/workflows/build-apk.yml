@@ -40,6 +40,162 @@ jobs:
           fi
           npx cap sync android
 
+      - name: Inject Native Qibla Rotation Vector Sensor
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+
+          src_root = Path("android/app/src/main/java")
+          main_files = list(src_root.rglob("MainActivity.java")) + list(src_root.rglob("MainActivity.kt"))
+          if not main_files:
+              raise SystemExit("MainActivity not found")
+
+          main_file = main_files[0]
+          content = main_file.read_text(encoding="utf-8")
+          pkg_match = re.search(r"package\s+([a-zA-Z0-9_.]+)", content)
+          pkg = pkg_match.group(1) if pkg_match else "com.getcapacitor.app"
+          target_dir = main_file.parent
+
+          bridge_java = target_dir / "QiblaSensorBridge.java"
+          bridge_java.write_text(f"""package {pkg};
+
+          import android.content.Context;
+          import android.hardware.Sensor;
+          import android.hardware.SensorEvent;
+          import android.hardware.SensorEventListener;
+          import android.hardware.SensorManager;
+          import android.webkit.WebView;
+
+          public class QiblaSensorBridge implements SensorEventListener {{
+              private final SensorManager sensorManager;
+              private final WebView webView;
+              private Sensor rotationSensor;
+              private boolean isListening = false;
+              private long lastEmitMs = 0L;
+              private float lastHeading = -999f;
+
+              public QiblaSensorBridge(Context context, WebView webView) {{
+                  this.sensorManager = (SensorManager) context.getSystemService(Context.SENSOR_SERVICE);
+                  this.webView = webView;
+              }}
+
+              public void start() {{
+                  if (isListening || sensorManager == null) return;
+                  rotationSensor = sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR);
+                  if (rotationSensor == null) {{
+                      rotationSensor = sensorManager.getDefaultSensor(Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR);
+                  }}
+                  if (rotationSensor != null) {{
+                      sensorManager.registerListener(this, rotationSensor, SensorManager.SENSOR_DELAY_UI);
+                      isListening = true;
+                  }}
+              }}
+
+              public void stop() {{
+                  if (!isListening || sensorManager == null) return;
+                  sensorManager.unregisterListener(this);
+                  isListening = false;
+              }}
+
+              @Override
+              public void onSensorChanged(SensorEvent event) {{
+                  if (event == null) return;
+                  int type = event.sensor.getType();
+                  if (type != Sensor.TYPE_ROTATION_VECTOR && type != Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR) return;
+
+                  long now = System.currentTimeMillis();
+                  if (now - lastEmitMs < 110L) return;
+
+                  float[] rotationMatrix = new float[9];
+                  float[] orientation = new float[3];
+                  SensorManager.getRotationMatrixFromVector(rotationMatrix, event.values);
+                  SensorManager.getOrientation(rotationMatrix, orientation);
+
+                  float azimuthDeg = ((float) Math.toDegrees(orientation[0]) % 360f + 360f) % 360f;
+                  if (lastHeading >= 0f && angularDiff(lastHeading, azimuthDeg) < 1.2f) return;
+
+                  lastHeading = azimuthDeg;
+                  lastEmitMs = now;
+                  final float rounded = Math.round(azimuthDeg * 10f) / 10f;
+
+                  webView.post(() -> webView.evaluateJavascript(
+                      "window.dispatchEvent(new CustomEvent('muazzinNativeHeading', {{ detail: {{ heading: " + rounded + ", source: 'rotation_vector' }} }}));",
+                      null
+                  ));
+              }}
+
+              @Override
+              public void onAccuracyChanged(Sensor sensor, int accuracy) {{}}
+
+              private float angularDiff(float a, float b) {{
+                  float d = ((b - a + 540f) % 360f) - 180f;
+                  return Math.abs(d);
+              }}
+          }}
+          """, encoding="utf-8")
+
+          if main_file.suffix == ".java":
+              main_file.write_text(f"""package {pkg};
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {{
+              private QiblaSensorBridge qiblaBridge;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {{
+                  super.onCreate(savedInstanceState);
+                  if (getBridge() != null && getBridge().getWebView() != null) {{
+                      qiblaBridge = new QiblaSensorBridge(this, getBridge().getWebView());
+                  }}
+              }}
+
+              @Override
+              public void onResume() {{
+                  super.onResume();
+                  if (qiblaBridge != null) qiblaBridge.start();
+              }}
+
+              @Override
+              public void onPause() {{
+                  if (qiblaBridge != null) qiblaBridge.stop();
+                  super.onPause();
+              }}
+          }}
+          """, encoding="utf-8")
+          else:
+              main_file.write_text(f"""package {pkg}
+
+          import android.os.Bundle
+          import com.getcapacitor.BridgeActivity
+
+          class MainActivity : BridgeActivity() {{
+              private var qiblaBridge: QiblaSensorBridge? = null
+
+              override fun onCreate(savedInstanceState: Bundle?) {{
+                  super.onCreate(savedInstanceState)
+                  bridge?.webView?.let {{ wv ->
+                      qiblaBridge = QiblaSensorBridge(this, wv)
+                  }}
+              }}
+
+              override fun onResume() {{
+                  super.onResume()
+                  qiblaBridge?.start()
+              }}
+
+              override fun onPause() {{
+                  qiblaBridge?.stop()
+                  super.onPause()
+              }}
+          }}
+          """, encoding="utf-8")
+
+          print(f"Injected QiblaSensorBridge.java into {target_dir} (pkg={pkg})")
+          PY
+
       - name: Copy azan audio to Android raw resources
         run: |
           mkdir -p android/app/src/main/res/raw
