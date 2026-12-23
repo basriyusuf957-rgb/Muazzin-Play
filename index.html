@@ -407,7 +407,7 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor"/></svg>
         </button>
         <button class="icon-btn" id="settingsOpen" title="Pengaturan">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </div>
@@ -449,17 +449,28 @@
       <section class="screen" id="screen-qibla">
         <div class="page-title"><span>Arah Kiblat</span></div>
         <div class="qibla-card">
-          <svg width="220" height="220" viewBox="0 0 240 240">
+          <svg id="qiblaSvg" width="236" height="236" viewBox="0 0 240 240">
             <circle cx="120" cy="120" r="96" fill="none" stroke="#CBD3CE" stroke-width="2"/>
             <circle cx="120" cy="120" r="56" fill="#F3EDE0" stroke="#DCE5DE" stroke-width="1.5"/>
-            <text x="120" y="16" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">U</text>
-            <text x="120" y="232" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">S</text>
-            <text x="10" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">B</text>
-            <text x="230" y="125" text-anchor="middle" font-size="14" font-weight="700" fill="#0F5132">T</text>
-            <g id="compassNeedle" transform="rotate(-48 120 120)">
-              <polygon points="120,42 111,120 129,120" fill="#0F5132"/>
-              <polygon points="120,198 111,120 129,120" fill="#C5A059"/>
-              <circle cx="120" cy="120" r="6" fill="#FFFFFF"/>
+
+            <g id="compassDial">
+              <text x="120" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">U</text>
+              <text x="120" y="232" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">S</text>
+              <text x="12" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">B</text>
+              <text x="228" y="125" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">T</text>
+              <line x1="120" y1="24" x2="120" y2="34" stroke="#0F5132" stroke-width="2.5"/>
+            </g>
+
+            <g id="kaabaMarker" transform="translate(120,120) rotate(-68) translate(0,-96)">
+              <polygon points="0,-14 -6,-4 6,-4" fill="#0F5132"/>
+              <rect x="-11" y="-6" width="22" height="20" rx="2.5" fill="#181C1A" stroke="#C5A059" stroke-width="1.5"/>
+              <line x1="-11" y1="1" x2="11" y2="1" stroke="#D4AF37" stroke-width="2.2"/>
+            </g>
+
+            <g id="compassNeedle" transform="rotate(-68 120 120)">
+              <polygon points="120,46 112,120 128,120" fill="#0F5132"/>
+              <polygon points="120,194 112,120 128,120" fill="#C5A059"/>
+              <circle cx="120" cy="120" r="6" fill="#FFFFFF" stroke="#0F5132" stroke-width="2"/>
             </g>
           </svg>
           <div class="qibla-deg" id="qiblaDeg">292°</div>
@@ -779,6 +790,7 @@
       document.getElementById('locLabel').textContent = `${loc.city} • ${currentTz} (UTC${loc.offset >= 0 ? '+' : ''}${loc.offset})`;
       document.getElementById('qiblaDeg').textContent = `${bearing}°`;
       document.getElementById('qiblaSub').textContent = `Barat Laut • ${currentTz} ke Makkah (${loc.dist})`;
+      updateCompassNeedle(smoothedHeading ?? 0);
     }
 
     function updateTimezone() {
@@ -1032,35 +1044,67 @@
     }
 
     // =========================================================================
-    // [FEAT] KOMPAS KIBLAT (DEVICE ORIENTATION + FALLBACK)
+    // [FEAT] KOMPAS KIBLAT (SMOOTHING + DEADBAND + IKON KA'BAH)
     // =========================================================================
     let compassAttached = false;
     let compassActive = false;
+    let smoothedHeading = null;
+    let lastRenderedHeading = null;
+    let compassRaf = null;
+
+    function shortestAngleDiff(from, to) {
+      return ((to - from + 540) % 360) - 180;
+    }
 
     function updateCompassNeedle(heading) {
       const qibla = computeQiblaBearing(getActiveLocation().lat, getActiveLocation().lng);
-      const delta = (qibla - heading + 360) % 360;
-      const signed = delta > 180 ? delta - 360 : delta;
+      const relQibla = shortestAngleDiff(heading, qibla);
+
+      const dial = document.getElementById('compassDial');
+      const marker = document.getElementById('kaabaMarker');
       const needle = document.getElementById('compassNeedle');
-      if (needle) needle.setAttribute('transform', `rotate(${signed.toFixed(1)} 120 120)`);
+
+      if (dial) dial.setAttribute('transform', `rotate(${(-heading).toFixed(1)} 120 120)`);
+      if (marker) marker.setAttribute('transform', `translate(120,120) rotate(${relQibla.toFixed(1)}) translate(0,-96)`);
+      if (needle) needle.setAttribute('transform', `rotate(${relQibla.toFixed(1)} 120 120)`);
+
       const dot = document.getElementById('sensorDot');
       const label = document.getElementById('sensorStatus');
-      if (dot) dot.classList.add('active');
-      if (label) label.textContent = `Sensor aktif (${Math.round(heading)}°)`;
+      if (compassActive) {
+        if (dot) dot.classList.add('active');
+        if (label) label.textContent = `Sensor aktif (${Math.round(heading)}°) • Kiblat ${qibla}°`;
+      }
     }
 
     function handleOrientationEvent(e) {
       let heading = null;
       if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
         heading = e.webkitCompassHeading;
-      } else if (e.absolute && typeof e.alpha === "number") {
-        heading = (360 - e.alpha) % 360;
-      } else if (typeof e.alpha === "number") {
+      } else if (typeof e.alpha === "number" && !Number.isNaN(e.alpha)) {
         heading = (360 - e.alpha) % 360;
       }
-      if (heading === null || Number.isNaN(heading)) return;
+      if (heading === null) return;
+
       compassActive = true;
-      updateCompassNeedle(heading);
+      if (smoothedHeading === null) {
+        smoothedHeading = heading;
+      } else {
+        const diff = shortestAngleDiff(smoothedHeading, heading);
+        if (Math.abs(diff) < 0.8) return;
+        smoothedHeading = (smoothedHeading + diff * 0.18 + 360) % 360;
+      }
+
+      if (lastRenderedHeading !== null && Math.abs(shortestAngleDiff(lastRenderedHeading, smoothedHeading)) < 0.5) {
+        return;
+      }
+
+      if (!compassRaf) {
+        compassRaf = requestAnimationFrame(() => {
+          compassRaf = null;
+          lastRenderedHeading = smoothedHeading;
+          updateCompassNeedle(smoothedHeading);
+        });
+      }
     }
 
     async function enableCompassSensor(silent = false) {
