@@ -1213,6 +1213,7 @@
     // [FEAT] PENJADWALAN NOTIFIKASI / ALARM SALAT (NATIVE ALARM + FOREGROUND SERVICE)
     // =========================================================================
     const AZAN_CHANNEL_ID = "azan_channel_v1";
+    let azanStartedAt = 0;
 
     const LocalNotifications =
       window.Capacitor &&
@@ -1292,6 +1293,7 @@
           if (LocalNotifications && typeof LocalNotifications.requestPermissions === "function") {
             await LocalNotifications.requestPermissions();
           }
+          azanStartedAt = Date.now() + 5000;
           await AzanNative.testNativeAzan({ seconds: 5 });
           showToast("Uji azan native 5 detik (matikan layar untuk tes)");
           return;
@@ -1301,6 +1303,7 @@
     }
 
     async function stopNativeAzan() {
+      azanStartedAt = 0;
       if (AzanNative && typeof AzanNative.stopAzan === "function") {
         try {
           await AzanNative.stopAzan();
@@ -1317,18 +1320,24 @@
       syncNativeAzanSchedule(true);
     }
 
+    function handleAppResumed() {
+      renderPrayers();
+      updateCountdown();
+      if (azanStartedAt > 0 && Date.now() - azanStartedAt > 3000) {
+        stopNativeAzan();
+      }
+    }
+
     document.addEventListener("visibilitychange", () => {
       if (document.visibilityState === "visible") {
-        renderPrayers();
-        updateCountdown();
+        handleAppResumed();
       }
     });
 
     if (CapacitorApp && typeof CapacitorApp.addListener === "function") {
       CapacitorApp.addListener("appStateChange", ({ isActive }) => {
         if (isActive) {
-          renderPrayers();
-          updateCountdown();
+          handleAppResumed();
         }
       });
     }
