@@ -408,7 +408,7 @@
           <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18V3z" fill="currentColor"/></svg>
         </button>
         <button class="icon-btn" id="settingsOpen" title="Pengaturan">
-          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06-.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l.06-.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
         </button>
       </div>
     </div>
@@ -1047,11 +1047,13 @@
     }
 
     // =========================================================================
-    // [FEAT] KOMPAS KIBLAT (CIRCULAR EMA + DEADBAND + STATIONARY LOCK)
+    // [FEAT] KOMPAS KIBLAT (NATIVE ROTATION VECTOR + CIRCULAR EMA + LOCK)
     // =========================================================================
     let compassAttached = false;
     let compassActive = false;
     let compassLocked = false;
+    let nativeHeadingActive = false;
+    let nativeAccuracyLabel = "";
     let sinAvg = null;
     let cosAvg = null;
     let smoothedHeading = null;
@@ -1089,48 +1091,45 @@
       if (compassActive || compassLocked) {
         if (dot) dot.classList.add('active');
         const aligned = Math.abs(relQibla) <= 4;
+        const srcText = nativeHeadingActive ? 'Native RV' : 'WebView';
+        const accText = nativeAccuracyLabel ? ` • ${nativeAccuracyLabel}` : '';
         const lockText = compassLocked ? ' • Terkunci' : (aligned ? ' • Sejajar Kiblat' : (stableCount >= 6 ? ' • Stabil' : ''));
-        if (label) label.textContent = `Sensor aktif (${Math.round(heading)}°) • Kiblat ${qibla}°${lockText}`;
+        if (label) label.textContent = `${srcText} (${Math.round(heading)}°) • Kiblat ${qibla}°${accText}${lockText}`;
       }
     }
 
-    function handleOrientationEvent(e) {
+    function applyHeadingSample(heading, isNative) {
       if (compassLocked) return;
 
       const now = Date.now();
-      if (now - lastSampleTime < 120) return; // batasi laju pembaruan (~8 Hz)
+      const minInterval = isNative ? 110 : 120;
+      if (now - lastSampleTime < minInterval) return;
       lastSampleTime = now;
 
-      let heading = null;
-      if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
-        heading = fixAngle(e.webkitCompassHeading);
-      } else if (typeof e.alpha === "number" && !Number.isNaN(e.alpha)) {
-        heading = fixAngle(360 - e.alpha);
-      }
-      if (heading === null) return;
-
+      const normalized = fixAngle(heading);
       compassActive = true;
 
-      const rad = deg2rad(heading);
+      const rad = deg2rad(normalized);
       const s = Math.sin(rad);
       const c = Math.cos(rad);
 
       if (sinAvg === null || cosAvg === null) {
         sinAvg = s;
         cosAvg = c;
-        smoothedHeading = heading;
+        smoothedHeading = normalized;
         updateCompassNeedle(smoothedHeading);
         return;
       }
 
-      const rawDiff = Math.abs(shortestAngleDiff(smoothedHeading, heading));
-      if (rawDiff < 2.2) {
+      const deadband = isNative ? 1.2 : 2.2;
+      const rawDiff = Math.abs(shortestAngleDiff(smoothedHeading, normalized));
+      if (rawDiff < deadband) {
         stableCount = Math.min(stableCount + 1, 20);
-        return; // kunci posisi saat HP diletakkan / goyangan mikro
+        return;
       }
 
       stableCount = 0;
-      const alphaFilter = rawDiff > 15 ? 0.35 : 0.14;
+      const alphaFilter = isNative ? (rawDiff > 15 ? 0.45 : 0.25) : (rawDiff > 15 ? 0.35 : 0.14);
       sinAvg = sinAvg * (1 - alphaFilter) + s * alphaFilter;
       cosAvg = cosAvg * (1 - alphaFilter) + c * alphaFilter;
 
@@ -1140,6 +1139,33 @@
         updateCompassNeedle(smoothedHeading);
       }
     }
+
+    function handleOrientationEvent(e) {
+      if (nativeHeadingActive || compassLocked) return;
+
+      let heading = null;
+      if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
+        heading = fixAngle(e.webkitCompassHeading);
+      } else if (typeof e.alpha === "number" && !Number.isNaN(e.alpha)) {
+        heading = fixAngle(360 - e.alpha);
+      }
+      if (heading === null) return;
+      applyHeadingSample(heading, false);
+    }
+
+    window.addEventListener("muazzinNativeHeading", (ev) => {
+      const h = ev?.detail?.heading;
+      if (typeof h !== "number" || Number.isNaN(h)) return;
+      nativeHeadingActive = true;
+      applyHeadingSample(h, true);
+    });
+
+    window.addEventListener("muazzinNativeAccuracy", (ev) => {
+      nativeAccuracyLabel = ev?.detail?.accuracy || "";
+      if (compassActive && smoothedHeading !== null) {
+        updateCompassNeedle(smoothedHeading);
+      }
+    });
 
     async function enableCompassSensor(silent = false) {
       try {
@@ -1165,7 +1191,7 @@
             if (label) label.textContent = "Sensor tidak terdeteksi (statis)";
             if (!silent) showToast("Sensor kompas tidak tersedia di perangkat ini");
           }
-        }, 1200);
+        }, 1400);
       } catch (_) {
         if (!silent) showToast("Gagal mengaktifkan kompas");
       }
