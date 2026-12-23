@@ -152,7 +152,7 @@
       gap: 4px;
       margin-top: 6px;
     }
-    .date-row { font-size: 11.5px; opacity: 0.85; margin-top: 2px; }
+    .date-row { font-size: 11.5px; opacity: 0.9; margin-top: 2px; line-height: 1.4; }
     .sunnah-chip {
       background: var(--accent);
       color: #FFFFFF;
@@ -160,6 +160,7 @@
       border-radius: 99px;
       font-size: 11px;
       font-weight: 600;
+      white-space: nowrap;
     }
     .next-label { font-size: 12px; opacity: 0.9; position: relative; z-index: 1; }
     .next-name { font-size: 32px; font-weight: 700; margin: 2px 0; position: relative; z-index: 1; }
@@ -424,7 +425,7 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
                 <span id="locLabel">Mamuju • WITA (UTC+8)</span>
               </div>
-              <div class="date-row">Kalender Hijriah &amp; Masehi Lokal</div>
+              <div class="date-row" id="dateLabel">Memuat kalender...</div>
               <button class="sync-btn" onclick="syncLocation()"><span>↻</span> Sinkronkan Lokasi</button>
             </div>
             <div class="sunnah-chip" id="sunnahChip">Zikir Pagi</div>
@@ -528,7 +529,7 @@
         </div>
         <div class="setting-row">
           <span>Metode Hisab</span>
-          <select id="methodSelect" onchange="document.getElementById('methodBadge').textContent=this.value">
+          <select id="methodSelect" onchange="updateMethod()">
             <option value="Kemenag RI" selected>Kemenag RI</option>
             <option value="Umm al-Qura">Umm al-Qura</option>
           </select>
@@ -576,17 +577,21 @@
 
   <script>
     const tzPresets = {
-      WIB: { label: "Jakarta • WIB (UTC+7)", sub: "Barat Laut • WIB ke Makkah (~7.920 km)", qibla: 295, times: [[4,38],[5,56],[11,59],[15,24],[18,12],[19,26]] },
-      WITA: { label: "Mamuju • WITA (UTC+8)", sub: "Barat Laut • WITA ke Makkah (~8.980 km)", qibla: 292, times: [[4,32],[5,54],[12,5],[15,26],[18,13],[19,28]] },
-      WIT: { label: "Jayapura • WIT (UTC+9)", sub: "Barat Laut • WIT ke Makkah (~10.500 km)", qibla: 292, times: [[4,24],[5,44],[11,52],[15,16],[18,2],[19,16]] }
+      WIB: { city: "Jakarta", offset: 7, lat: -6.2088, lng: 106.8456, dist: "~7.920 km" },
+      WITA: { city: "Mamuju", offset: 8, lat: -2.6748, lng: 118.8885, dist: "~8.980 km" },
+      WIT: { city: "Jayapura", offset: 9, lat: -2.5337, lng: 140.7181, dist: "~10.500 km" }
     };
     const prayerNames = ["Subuh", "Syuruq", "Dzuhur", "Ashar", "Maghrib", "Isya"];
     const MODES_STORAGE_KEY = "muazzin_prayer_modes_v1";
     const TZ_STORAGE_KEY = "muazzin_tz_v1";
     const IHTIYAT_STORAGE_KEY = "muazzin_ihtiyat_v1";
+    const METHOD_STORAGE_KEY = "muazzin_method_v1";
+    const GPS_STORAGE_KEY = "muazzin_gps_v1";
 
     let currentTz = localStorage.getItem(TZ_STORAGE_KEY) || "WITA";
     if (!tzPresets[currentTz]) currentTz = "WITA";
+
+    let currentMethod = localStorage.getItem(METHOD_STORAGE_KEY) || "Kemenag RI";
 
     let prayerModes = [0, 2, 0, 0, 0, 0];
     try {
@@ -596,9 +601,145 @@
 
     let ihtiyat = parseInt(localStorage.getItem(IHTIYAT_STORAGE_KEY) || "0", 10) || 0;
 
+    let customCoords = null;
+    try {
+      const savedGps = JSON.parse(localStorage.getItem(GPS_STORAGE_KEY) || "null");
+      if (savedGps && typeof savedGps.lat === "number" && typeof savedGps.lng === "number") {
+        customCoords = savedGps;
+      }
+    } catch (_) {}
+
     const todayKey = new Date().toISOString().slice(0, 10);
     const counters = JSON.parse(localStorage.getItem("muazzin_zikir_" + todayKey) || "{}");
     const saveCounters = () => localStorage.setItem("muazzin_zikir_" + todayKey, JSON.stringify(counters));
+
+    const deg2rad = (d) => (d * Math.PI) / 180;
+    const rad2deg = (r) => (r * 180) / Math.PI;
+    const fixHour = (h) => h - 24 * Math.floor(h / 24);
+    const fixAngle = (a) => a - 360 * Math.floor(a / 360);
+
+    function getActiveLocation() {
+      const base = tzPresets[currentTz];
+      if (customCoords && !document.getElementById("lockLocToggle")?.checked) {
+        return {
+          city: customCoords.label || base.city,
+          offset: base.offset,
+          lat: customCoords.lat,
+          lng: customCoords.lng,
+          dist: base.dist
+        };
+      }
+      return base;
+    }
+
+    function computeQiblaBearing(lat, lng) {
+      const kaabaLat = deg2rad(21.4225);
+      const kaabaLng = deg2rad(39.8262);
+      const phi = deg2rad(lat);
+      const dLambda = kaabaLng - deg2rad(lng);
+      const y = Math.sin(dLambda);
+      const x = Math.cos(phi) * Math.tan(kaabaLat) - Math.sin(phi) * Math.cos(dLambda);
+      return Math.round(fixAngle(rad2deg(Math.atan2(y, x))));
+    }
+
+    function julianDate(date) {
+      const y = date.getFullYear();
+      const m = date.getMonth() + 1;
+      const d = date.getDate();
+      let year = y, month = m;
+      if (month <= 2) { year -= 1; month += 12; }
+      const A = Math.floor(year / 100);
+      const B = 2 - A + Math.floor(A / 4);
+      return Math.floor(365.25 * (year + 4716)) + Math.floor(30.6001 * (month + 1)) + d + B - 1524.5;
+    }
+
+    function sunPosition(jd) {
+      const D = jd - 2451545.0;
+      const g = fixAngle(357.529 + 0.98560028 * D);
+      const q = fixAngle(280.459 + 0.98564736 * D);
+      const L = fixAngle(q + 1.915 * Math.sin(deg2rad(g)) + 0.020 * Math.sin(deg2rad(2 * g)));
+      const e = 23.439 - 0.00000036 * D;
+      const RA = rad2deg(Math.atan2(Math.cos(deg2rad(e)) * Math.sin(deg2rad(L)), Math.cos(deg2rad(L)))) / 15;
+      const eqT = q / 15 - fixHour(RA);
+      const decl = rad2deg(Math.asin(Math.sin(deg2rad(e)) * Math.sin(deg2rad(L))));
+      return { decl, eqT };
+    }
+
+    function computePrayerTimesForDate(date) {
+      const loc = getActiveLocation();
+      const jd = julianDate(date) - loc.lng / (15 * 24);
+      const { decl, eqT } = sunPosition(jd);
+
+      const dhuhr = fixHour(12 + loc.offset - loc.lng / 15 - eqT);
+      const latRad = deg2rad(loc.lat);
+      const declRad = deg2rad(decl);
+
+      const hourAngle = (angleDeg) => {
+        const cosH =
+          (-Math.sin(deg2rad(angleDeg)) - Math.sin(latRad) * Math.sin(declRad)) /
+          (Math.cos(latRad) * Math.cos(declRad));
+        if (cosH < -1 || cosH > 1) return null;
+        return rad2deg(Math.acos(cosH)) / 15;
+      };
+
+      const asrAngle = rad2deg(Math.atan(1 / (1 + Math.tan(Math.abs(latRad - declRad)))));
+      const asrCos =
+        (Math.sin(deg2rad(asrAngle)) - Math.sin(latRad) * Math.sin(declRad)) /
+        (Math.cos(latRad) * Math.cos(declRad));
+      const asrH = asrCos >= -1 && asrCos <= 1 ? rad2deg(Math.acos(asrCos)) / 15 : 4;
+
+      const fajrAngle = currentMethod === "Umm al-Qura" ? 18.5 : 20;
+      const ishaAngle = currentMethod === "Umm al-Qura" ? 18.5 : 18;
+
+      const fajrH = hourAngle(fajrAngle) ?? 5.5;
+      const sunriseH = hourAngle(0.833) ?? 6;
+      const maghribH = hourAngle(0.833) ?? 6;
+
+      const hours = [
+        dhuhr - fajrH,
+        dhuhr - sunriseH,
+        dhuhr,
+        dhuhr + asrH,
+        dhuhr + maghribH,
+        currentMethod === "Umm al-Qura" ? dhuhr + maghribH + 1.5 : dhuhr + (hourAngle(ishaAngle) ?? 1.25)
+      ];
+
+      return hours.map((h) => {
+        const fixed = fixHour(h);
+        const totalMin = Math.round(fixed * 60) % 1440;
+        return [Math.floor(totalMin / 60), totalMin % 60];
+      });
+    }
+
+    function updateCalendarHeader() {
+      const now = new Date();
+      let gregorian = "";
+      try {
+        gregorian = new Intl.DateTimeFormat("id-ID", {
+          weekday: "short",
+          day: "numeric",
+          month: "short",
+          year: "numeric"
+        }).format(now);
+      } catch (_) {
+        gregorian = now.toLocaleDateString();
+      }
+
+      let hijri = "";
+      try {
+        hijri = new Intl.DateTimeFormat("id-ID-u-ca-islamic", {
+          day: "numeric",
+          month: "long",
+          year: "numeric"
+        }).format(now);
+      } catch (_) {
+        hijri = "";
+      }
+
+      document.getElementById("dateLabel").textContent = hijri ? `${gregorian} • ${hijri}` : gregorian;
+      const hour = now.getHours();
+      document.getElementById("sunnahChip").textContent = hour >= 15 || hour < 4 ? "Zikir Petang" : "Zikir Pagi";
+    }
 
     const bellSvg = (mode) => mode === 0 ? "🔔" : mode === 1 ? "📳" : "🔕";
     const fmt = (h, m) => {
@@ -614,7 +755,8 @@
     }
 
     function renderPrayers() {
-      const list = tzPresets[currentTz].times;
+      updateCalendarHeader();
+      const list = computePrayerTimesForDate(new Date());
       const now = new Date();
       const nowMin = now.getHours() * 60 + now.getMinutes();
       let nextIdx = list.findIndex(([h, m]) => (h * 60 + m + ihtiyat) > nowMin);
@@ -632,10 +774,11 @@
     }
 
     function syncQiblaMeta() {
-      const preset = tzPresets[currentTz];
-      document.getElementById('locLabel').textContent = preset.label;
-      document.getElementById('qiblaSub').textContent = preset.sub;
-      document.getElementById('qiblaDeg').textContent = `${preset.qibla}°`;
+      const loc = getActiveLocation();
+      const bearing = computeQiblaBearing(loc.lat, loc.lng);
+      document.getElementById('locLabel').textContent = `${loc.city} • ${currentTz} (UTC${loc.offset >= 0 ? '+' : ''}${loc.offset})`;
+      document.getElementById('qiblaDeg').textContent = `${bearing}°`;
+      document.getElementById('qiblaSub').textContent = `Barat Laut • ${currentTz} ke Makkah (${loc.dist})`;
     }
 
     function updateTimezone() {
@@ -647,20 +790,63 @@
       showToast(`Zona waktu diubah ke ${currentTz}`);
     }
 
-    function syncLocation() {
-      showToast(document.getElementById('lockLocToggle').checked ? 'Lokasi dikunci manual' : 'Jadwal salat diperbarui');
+    function updateMethod() {
+      currentMethod = document.getElementById('methodSelect').value;
+      localStorage.setItem(METHOD_STORAGE_KEY, currentMethod);
+      document.getElementById('methodBadge').textContent = currentMethod;
       renderPrayers();
       updateCountdown();
+      showToast(`Metode hisab: ${currentMethod}`);
+    }
+
+    function syncLocation() {
+      if (document.getElementById('lockLocToggle').checked) {
+        syncQiblaMeta();
+        renderPrayers();
+        updateCountdown();
+        showToast('Lokasi dikunci manual');
+        return;
+      }
+      if (!navigator.geolocation) {
+        syncQiblaMeta();
+        renderPrayers();
+        updateCountdown();
+        showToast('GPS tidak tersedia, memakai preset zona');
+        return;
+      }
+      showToast('Mengambil koordinat GPS...');
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          customCoords = {
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            label: `GPS (${pos.coords.latitude.toFixed(2)}, ${pos.coords.longitude.toFixed(2)})`
+          };
+          localStorage.setItem(GPS_STORAGE_KEY, JSON.stringify(customCoords));
+          syncQiblaMeta();
+          renderPrayers();
+          updateCountdown();
+          showToast('Jadwal salat disinkronkan dengan GPS');
+        },
+        () => {
+          syncQiblaMeta();
+          renderPrayers();
+          updateCountdown();
+          showToast('GPS ditolak, memakai preset zona');
+        },
+        { enableHighAccuracy: false, timeout: 7000 }
+      );
     }
 
     function updateCountdown() {
-      const list = tzPresets[currentTz].times;
+      const list = computePrayerTimesForDate(new Date());
       const now = new Date();
       const nowSec = now.getHours() * 3600 + now.getMinutes() * 60 + now.getSeconds();
       let idx = list.findIndex(([h, m]) => (h * 60 + m + ihtiyat) * 60 > nowSec);
       let diffSec;
       if (idx === -1) {
-        const [h0, m0] = list[0];
+        const tomorrowList = computePrayerTimesForDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+        const [h0, m0] = tomorrowList[0];
         diffSec = ((h0 * 60 + m0 + ihtiyat) * 60 + 86400) - nowSec;
       } else {
         const [h, m] = list[idx];
@@ -852,7 +1038,7 @@
     let compassActive = false;
 
     function updateCompassNeedle(heading) {
-      const qibla = tzPresets[currentTz].qibla;
+      const qibla = computeQiblaBearing(getActiveLocation().lat, getActiveLocation().lng);
       const delta = (qibla - heading + 360) % 360;
       const signed = delta > 180 ? delta - 360 : delta;
       const needle = document.getElementById('compassNeedle');
@@ -995,8 +1181,8 @@
           notifications: prayerNames.map((_, i) => ({ id: 101 + i })),
         });
 
-        const list = tzPresets[currentTz].times;
         const now = new Date();
+        const list = computePrayerTimesForDate(now);
         const notifications = [];
 
         list.forEach(([h, m], i) => {
@@ -1067,6 +1253,8 @@
     }
 
     document.getElementById('tzSelect').value = currentTz;
+    document.getElementById('methodSelect').value = currentMethod;
+    document.getElementById('methodBadge').textContent = currentMethod;
     document.getElementById('ihtiyatSelect').value = String(ihtiyat);
     syncQiblaMeta();
     renderPrayers();
