@@ -252,6 +252,7 @@
     .sensor-dot { width: 7px; height: 7px; border-radius: 50%; background: #C5A059; }
     .sensor-dot.active { background: #0F5132; }
     .helper-note { font-size: 11.5px; color: var(--text-muted); line-height: 1.5; margin-top: 8px; }
+    .compass-actions { display: flex; justify-content: center; gap: 8px; flex-wrap: wrap; }
 
     .toggle-row {
       display: flex;
@@ -450,8 +451,8 @@
         <div class="page-title"><span>Arah Kiblat</span></div>
         <div class="qibla-card">
           <svg id="qiblaSvg" width="236" height="236" viewBox="0 0 240 240">
-            <circle cx="120" cy="120" r="96" fill="none" stroke="#CBD3CE" stroke-width="2"/>
-            <circle cx="120" cy="120" r="56" fill="#F3EDE0" stroke="#DCE5DE" stroke-width="1.5"/>
+            <circle cx="120" cy="120" r="92" fill="none" stroke="#CBD3CE" stroke-width="2"/>
+            <circle cx="120" cy="120" r="54" fill="#F3EDE0" stroke="#DCE5DE" stroke-width="1.5"/>
 
             <g id="compassDial">
               <text x="120" y="18" text-anchor="middle" font-size="13" font-weight="700" fill="#0F5132">U</text>
@@ -461,10 +462,11 @@
               <line x1="120" y1="24" x2="120" y2="34" stroke="#0F5132" stroke-width="2.5"/>
             </g>
 
-            <g id="kaabaMarker" transform="translate(120,120) rotate(-68) translate(0,-96)">
-              <polygon points="0,-14 -6,-4 6,-4" fill="#0F5132"/>
-              <rect x="-11" y="-6" width="22" height="20" rx="2.5" fill="#181C1A" stroke="#C5A059" stroke-width="1.5"/>
-              <line x1="-11" y1="1" x2="11" y2="1" stroke="#D4AF37" stroke-width="2.2"/>
+            <g id="kaabaOrbit" transform="rotate(-68 120 120)">
+              <g id="kaabaMarker" transform="translate(120,28) rotate(68)">
+                <rect x="-11" y="-10" width="22" height="20" rx="2.5" fill="#181C1A" stroke="#C5A059" stroke-width="1.5"/>
+                <line x1="-11" y1="-3" x2="11" y2="-3" stroke="#D4AF37" stroke-width="2.2"/>
+              </g>
             </g>
 
             <g id="compassNeedle" transform="rotate(-68 120 120)">
@@ -479,10 +481,11 @@
             <span class="sensor-dot" id="sensorDot"></span>
             <span id="sensorStatus">Menunggu sensor...</span>
           </div>
-          <div>
-            <button class="btn-sm" type="button" onclick="enableCompassSensor()">Aktifkan / Kalibrasi Kompas</button>
+          <div class="compass-actions">
+            <button class="btn-sm" type="button" onclick="enableCompassSensor()">Kalibrasi Ulang</button>
+            <button class="btn-sm" type="button" id="lockCompassBtn" onclick="toggleCompassLock()">Kunci Arah</button>
           </div>
-          <p class="helper-note">Jauhkan HP dari benda logam lalu gerakkan membentuk angka 8 untuk kalibrasi kompas.</p>
+          <p class="helper-note">Jauhkan HP dari benda logam lalu gerakkan membentuk angka 8. Jika sensor HP tidak stabil di dalam ruangan, gunakan <strong>Kunci Arah</strong>.</p>
         </div>
       </section>
 
@@ -1044,16 +1047,27 @@
     }
 
     // =========================================================================
-    // [FEAT] KOMPAS KIBLAT (SMOOTHING + DEADBAND + IKON KA'BAH)
+    // [FEAT] KOMPAS KIBLAT (CIRCULAR EMA + DEADBAND + STATIONARY LOCK)
     // =========================================================================
     let compassAttached = false;
     let compassActive = false;
+    let compassLocked = false;
+    let sinAvg = null;
+    let cosAvg = null;
     let smoothedHeading = null;
-    let lastRenderedHeading = null;
-    let compassRaf = null;
+    let lastSampleTime = 0;
+    let stableCount = 0;
 
     function shortestAngleDiff(from, to) {
       return ((to - from + 540) % 360) - 180;
+    }
+
+    function toggleCompassLock() {
+      compassLocked = !compassLocked;
+      const btn = document.getElementById('lockCompassBtn');
+      if (btn) btn.textContent = compassLocked ? 'Buka Kunci' : 'Kunci Arah';
+      showToast(compassLocked ? 'Arah kompas dikunci' : 'Kunci arah dilepas');
+      updateCompassNeedle(smoothedHeading ?? 0);
     }
 
     function updateCompassNeedle(heading) {
@@ -1061,54 +1075,77 @@
       const relQibla = shortestAngleDiff(heading, qibla);
 
       const dial = document.getElementById('compassDial');
+      const orbit = document.getElementById('kaabaOrbit');
       const marker = document.getElementById('kaabaMarker');
       const needle = document.getElementById('compassNeedle');
 
       if (dial) dial.setAttribute('transform', `rotate(${(-heading).toFixed(1)} 120 120)`);
-      if (marker) marker.setAttribute('transform', `translate(120,120) rotate(${relQibla.toFixed(1)}) translate(0,-96)`);
+      if (orbit) orbit.setAttribute('transform', `rotate(${relQibla.toFixed(1)} 120 120)`);
+      if (marker) marker.setAttribute('transform', `translate(120,28) rotate(${(-relQibla).toFixed(1)})`);
       if (needle) needle.setAttribute('transform', `rotate(${relQibla.toFixed(1)} 120 120)`);
 
       const dot = document.getElementById('sensorDot');
       const label = document.getElementById('sensorStatus');
-      if (compassActive) {
+      if (compassActive || compassLocked) {
         if (dot) dot.classList.add('active');
-        if (label) label.textContent = `Sensor aktif (${Math.round(heading)}°) • Kiblat ${qibla}°`;
+        const aligned = Math.abs(relQibla) <= 4;
+        const lockText = compassLocked ? ' • Terkunci' : (aligned ? ' • Sejajar Kiblat' : (stableCount >= 6 ? ' • Stabil' : ''));
+        if (label) label.textContent = `Sensor aktif (${Math.round(heading)}°) • Kiblat ${qibla}°${lockText}`;
       }
     }
 
     function handleOrientationEvent(e) {
+      if (compassLocked) return;
+
+      const now = Date.now();
+      if (now - lastSampleTime < 120) return; // batasi laju pembaruan (~8 Hz)
+      lastSampleTime = now;
+
       let heading = null;
       if (typeof e.webkitCompassHeading === "number" && !Number.isNaN(e.webkitCompassHeading)) {
-        heading = e.webkitCompassHeading;
+        heading = fixAngle(e.webkitCompassHeading);
       } else if (typeof e.alpha === "number" && !Number.isNaN(e.alpha)) {
-        heading = (360 - e.alpha) % 360;
+        heading = fixAngle(360 - e.alpha);
       }
       if (heading === null) return;
 
       compassActive = true;
-      if (smoothedHeading === null) {
-        smoothedHeading = heading;
-      } else {
-        const diff = shortestAngleDiff(smoothedHeading, heading);
-        if (Math.abs(diff) < 0.8) return;
-        smoothedHeading = (smoothedHeading + diff * 0.18 + 360) % 360;
-      }
 
-      if (lastRenderedHeading !== null && Math.abs(shortestAngleDiff(lastRenderedHeading, smoothedHeading)) < 0.5) {
+      const rad = deg2rad(heading);
+      const s = Math.sin(rad);
+      const c = Math.cos(rad);
+
+      if (sinAvg === null || cosAvg === null) {
+        sinAvg = s;
+        cosAvg = c;
+        smoothedHeading = heading;
+        updateCompassNeedle(smoothedHeading);
         return;
       }
 
-      if (!compassRaf) {
-        compassRaf = requestAnimationFrame(() => {
-          compassRaf = null;
-          lastRenderedHeading = smoothedHeading;
-          updateCompassNeedle(smoothedHeading);
-        });
+      const rawDiff = Math.abs(shortestAngleDiff(smoothedHeading, heading));
+      if (rawDiff < 2.2) {
+        stableCount = Math.min(stableCount + 1, 20);
+        return; // kunci posisi saat HP diletakkan / goyangan mikro
+      }
+
+      stableCount = 0;
+      const alphaFilter = rawDiff > 15 ? 0.35 : 0.14;
+      sinAvg = sinAvg * (1 - alphaFilter) + s * alphaFilter;
+      cosAvg = cosAvg * (1 - alphaFilter) + c * alphaFilter;
+
+      const filtered = fixAngle(rad2deg(Math.atan2(sinAvg, cosAvg)));
+      if (smoothedHeading === null || Math.abs(shortestAngleDiff(smoothedHeading, filtered)) >= 1.0) {
+        smoothedHeading = filtered;
+        updateCompassNeedle(smoothedHeading);
       }
     }
 
     async function enableCompassSensor(silent = false) {
       try {
+        sinAvg = null;
+        cosAvg = null;
+        stableCount = 0;
         if (typeof DeviceOrientationEvent !== "undefined" && typeof DeviceOrientationEvent.requestPermission === "function") {
           const perm = await DeviceOrientationEvent.requestPermission();
           if (perm !== "granted") {
@@ -1121,8 +1158,9 @@
           window.addEventListener("deviceorientation", handleOrientationEvent, true);
           compassAttached = true;
         }
+        if (!silent) showToast("Kalibrasi kompas dimulai");
         setTimeout(() => {
-          if (!compassActive) {
+          if (!compassActive && !compassLocked) {
             const label = document.getElementById('sensorStatus');
             if (label) label.textContent = "Sensor tidak terdeteksi (statis)";
             if (!silent) showToast("Sensor kompas tidak tersedia di perangkat ini");
