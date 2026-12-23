@@ -176,7 +176,7 @@ jobs:
                           int id = item.optInt("id", 200 + i);
                           String name = item.optString("name", "Salat");
                           String timeStr = item.optString("time", "00:00");
-                          int mode = item.optInt("mode", 0); // 0=azan, 1=vibrate, 2=silent
+                          int mode = item.optInt("mode", 0);
 
                           cancelAlarm(context, am, id);
                           if (mode == 2) continue;
@@ -278,6 +278,7 @@ jobs:
                       .setContentText("Telah masuk waktu salat " + name + (timeStr.isEmpty() ? "" : " (" + timeStr + ")"))
                       .setPriority(NotificationCompat.PRIORITY_MAX)
                       .setCategory(NotificationCompat.CATEGORY_ALARM)
+                      .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                       .setAutoCancel(true);
 
                   NotificationManager nm = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -319,12 +320,31 @@ jobs:
                       NotificationManager.IMPORTANCE_HIGH
                   );
                   ch.setDescription("Notifikasi alarm waktu salat native");
+                  ch.setLockscreenVisibility(android.app.Notification.VISIBILITY_PUBLIC);
                   nm.createNotificationChannel(ch);
               }}
           }}
           """, encoding="utf-8")
 
-          # 4. AzanForegroundService.java
+          # 4. StopAzanReceiver.java
+          (target_dir / "StopAzanReceiver.java").write_text(f"""package {pkg};
+
+          import android.content.BroadcastReceiver;
+          import android.content.Context;
+          import android.content.Intent;
+
+          public class StopAzanReceiver extends BroadcastReceiver {{
+              @Override
+              public void onReceive(Context context, Intent intent) {{
+                  if (context == null) return;
+                  Intent svc = new Intent(context, AzanForegroundService.class);
+                  svc.setAction(AzanForegroundService.ACTION_STOP);
+                  context.startService(svc);
+              }}
+          }}
+          """, encoding="utf-8")
+
+          # 5. AzanForegroundService.java
           (target_dir / "AzanForegroundService.java").write_text(f"""package {pkg};
 
           import android.app.Notification;
@@ -343,7 +363,7 @@ jobs:
 
           public class AzanForegroundService extends Service {{
               public static final String ACTION_STOP = "{pkg}.ACTION_STOP_AZAN";
-              public static final String CHANNEL_FG = "muazzin_azan_fg_v1";
+              public static final String CHANNEL_FG = "muazzin_azan_fg_v2";
               public static final int NOTIF_ID = 7701;
               private MediaPlayer player;
 
@@ -370,9 +390,16 @@ jobs:
 
               private Notification buildNotification(String prayerName) {{
                   ensureChannel();
-                  Intent stopIntent = new Intent(this, AzanForegroundService.class);
+                  Intent openIntent = new Intent(this, MainActivity.class);
+                  openIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+                  PendingIntent openPi = PendingIntent.getActivity(
+                      this, 7700, openIntent,
+                      PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+                  );
+
+                  Intent stopIntent = new Intent(this, StopAzanReceiver.class);
                   stopIntent.setAction(ACTION_STOP);
-                  PendingIntent stopPi = PendingIntent.getService(
+                  PendingIntent stopPi = PendingIntent.getBroadcast(
                       this, 7702, stopIntent,
                       PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
                   );
@@ -380,9 +407,13 @@ jobs:
                   return new NotificationCompat.Builder(this, CHANNEL_FG)
                       .setSmallIcon(android.R.drawable.ic_media_play)
                       .setContentTitle("Azan " + prayerName)
-                      .setContentText("Sedang memutar suara azan...")
+                      .setContentText("Sedang memutar suara azan • Tekan STOP untuk mematikan")
+                      .setContentIntent(openPi)
+                      .setCategory(NotificationCompat.CATEGORY_TRANSPORT)
+                      .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
                       .setOngoing(true)
-                      .addAction(android.R.drawable.ic_media_pause, "Hentikan", stopPi)
+                      .setOnlyAlertOnce(true)
+                      .addAction(android.R.drawable.ic_menu_close_clear_cancel, "STOP", stopPi)
                       .build();
               }}
 
@@ -439,10 +470,11 @@ jobs:
                   if (nm == null) return;
                   NotificationChannel ch = new NotificationChannel(
                       CHANNEL_FG,
-                      "Pemutaran Azan",
-                      NotificationManager.IMPORTANCE_LOW
+                      "Kontrol Azan (Lockscreen)",
+                      NotificationManager.IMPORTANCE_DEFAULT
                   );
-                  ch.setDescription("Layanan latar belakang pemutar suara azan");
+                  ch.setDescription("Kontrol pemutaran azan di notifikasi dan layar kunci");
+                  ch.setLockscreenVisibility(Notification.VISIBILITY_PUBLIC);
                   nm.createNotificationChannel(ch);
               }}
 
@@ -459,7 +491,7 @@ jobs:
           }}
           """, encoding="utf-8")
 
-          # 5. BootReceiver.java
+          # 6. BootReceiver.java
           (target_dir / "BootReceiver.java").write_text(f"""package {pkg};
 
           import android.content.BroadcastReceiver;
@@ -480,7 +512,7 @@ jobs:
           }}
           """, encoding="utf-8")
 
-          # 6. AzanBridgePlugin.java (Capacitor Plugin)
+          # 7. AzanBridgePlugin.java
           (target_dir / "AzanBridgePlugin.java").write_text(f"""package {pkg};
 
           import android.Manifest;
@@ -583,7 +615,7 @@ jobs:
           }}
           """, encoding="utf-8")
 
-          # 7. MainActivity (registerPlugin + QiblaSensorBridge)
+          # 8. MainActivity
           if main_file.suffix == ".java":
               main_file.write_text(f"""package {pkg};
 
@@ -644,7 +676,7 @@ jobs:
           }}
           """, encoding="utf-8")
 
-          # 8. Update AndroidManifest.xml
+          # 9. Update AndroidManifest.xml
           manifest_path = Path("android/app/src/main/AndroidManifest.xml")
           if manifest_path.exists():
               ANDROID_NS = "http://schemas.android.com/apk/res/android"
@@ -687,6 +719,15 @@ jobs:
                       intent_filter = ET.SubElement(rec, "intent-filter")
                       ET.SubElement(intent_filter, "action", {f"{{{ANDROID_NS}}}name": f"{pkg}.ACTION_AZAN_ALARM"})
 
+                  stop_name = f"{pkg}.StopAzanReceiver"
+                  if stop_name not in existing_components:
+                      stop_rec = ET.SubElement(app_el, "receiver", {
+                          f"{{{ANDROID_NS}}}name": stop_name,
+                          f"{{{ANDROID_NS}}}exported": "false",
+                      })
+                      stop_filter = ET.SubElement(stop_rec, "intent-filter")
+                      ET.SubElement(stop_filter, "action", {f"{{{ANDROID_NS}}}name": f"{pkg}.ACTION_STOP_AZAN"})
+
                   boot_name = f"{pkg}.BootReceiver"
                   if boot_name not in existing_components:
                       boot = ET.SubElement(app_el, "receiver", {
@@ -711,7 +752,7 @@ jobs:
 
               tree.write(manifest_path, encoding="utf-8", xml_declaration=True)
 
-          print(f"Injected native Qibla + Azan engine into {target_dir} (pkg={pkg})")
+          print(f"Injected native Qibla + Azan + StopAzanReceiver into {target_dir} (pkg={pkg})")
           PY
 
       - name: Copy azan audio to Android raw resources
