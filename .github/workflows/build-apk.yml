@@ -57,7 +57,6 @@ jobs:
           pkg = pkg_match.group(1) if pkg_match else "com.getcapacitor.app"
           target_dir = main_file.parent
 
-          # Tulis helper Java agar kompatibel dengan proyek Capacitor Java maupun Kotlin
           bridge_java = target_dir / "QiblaSensorBridge.java"
           bridge_java.write_text(f"""package {pkg};
 
@@ -102,7 +101,7 @@ jobs:
               @Override
               public void onSensorChanged(SensorEvent event) {{
                   if (event == null) return;
-                  int type = event.sensor.type;
+                  int type = event.sensor.getType();
                   if (type != Sensor.TYPE_ROTATION_VECTOR && type != Sensor.TYPE_GEOMAGNETIC_ROTATION_VECTOR) return;
 
                   long now = System.currentTimeMillis();
@@ -194,7 +193,7 @@ jobs:
           }}
           """, encoding="utf-8")
 
-          print(f"Injected QiblaSensorBridge.java into {{target_dir}} (pkg={{pkg}})")
+          print(f"Injected QiblaSensorBridge.java into {target_dir} (pkg={pkg})")
           PY
 
       - name: Copy azan audio to Android raw resources
