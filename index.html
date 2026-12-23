@@ -486,7 +486,7 @@
       <section class="screen" id="screen-guide">
         <div class="page-title"><span>Panduan Ibadah</span></div>
         <div class="pills">
-          <button class="pill active" onclick="setGuideTab('salat', this)">Sifat Salat Nabi ﷺ</button>
+          <button class="pill active" onclick="setGuideTab('salat', this)">Sifat Salat Nabi</button>
           <button class="pill" onclick="setGuideTab('wudu', this)">Tata Cara Wudu</button>
         </div>
         <div class="toggle-row">
@@ -532,6 +532,10 @@
             <option value="0" selected>0 menit (Standar)</option>
             <option value="1">+1 menit</option><option value="2">+2 menit</option><option value="3">+3 menit</option>
           </select>
+        </div>
+        <div class="setting-row">
+          <span>Uji Notifikasi Suara Azan</span>
+          <button class="btn-sm" type="button" onclick="testAzanNotification()">Test Suara Azan</button>
         </div>
       </div>
     </div>
@@ -804,12 +808,68 @@
     // =========================================================================
     // [FEAT] PENJADWALAN NOTIFIKASI / ALARM SALAT (CAPACITOR LOCAL NOTIFICATIONS)
     // =========================================================================
+    const AZAN_CHANNEL_ID = "azan_channel_v1";
+    const VIBRATE_CHANNEL_ID = "vibrate_channel_v1";
+
     const LocalNotifications =
       window.Capacitor &&
       window.Capacitor.Plugins &&
       window.Capacitor.Plugins.LocalNotifications
         ? window.Capacitor.Plugins.LocalNotifications
         : null;
+
+    async function ensureAzanChannels() {
+      if (!LocalNotifications || typeof LocalNotifications.createChannel !== "function") return;
+      try {
+        await LocalNotifications.createChannel({
+          id: AZAN_CHANNEL_ID,
+          name: "Suara Azan",
+          description: "Notifikasi waktu salat dengan suara azan",
+          importance: 5,
+          sound: "azan.mp3",
+          vibration: true
+        });
+      } catch (_) {}
+      try {
+        await LocalNotifications.createChannel({
+          id: VIBRATE_CHANNEL_ID,
+          name: "Getar Waktu Salat",
+          description: "Notifikasi waktu salat mode getar",
+          importance: 4,
+          vibration: true
+        });
+      } catch (_) {}
+    }
+
+    async function testAzanNotification() {
+      if (!LocalNotifications) {
+        showToast("Plugin notifikasi hanya aktif di APK HP");
+        return;
+      }
+      try {
+        const perm = await LocalNotifications.requestPermissions();
+        if (perm.display !== "granted") {
+          showToast("Izin notifikasi ditolak");
+          return;
+        }
+        await ensureAzanChannels();
+        await LocalNotifications.schedule({
+          notifications: [
+            {
+              id: 9901,
+              title: "Uji Suara Azan",
+              body: "Tes notifikasi kanal suara azan Muazzin",
+              channelId: AZAN_CHANNEL_ID,
+              sound: "azan.mp3",
+              schedule: { at: new Date(Date.now() + 5000), allowWhileIdle: true }
+            }
+          ]
+        });
+        showToast("Uji azan dijadwalkan 5 detik lagi");
+      } catch (_) {
+        showToast("Gagal memicu uji suara azan");
+      }
+    }
 
     async function schedulePrayerNotifications() {
       if (!LocalNotifications) return;
@@ -820,6 +880,8 @@
           showToast("Izin notifikasi ditolak");
           return;
         }
+
+        await ensureAzanChannels();
 
         await LocalNotifications.cancel({
           notifications: prayerNames.map((_, i) => ({ id: 101 + i })),
@@ -848,12 +910,14 @@
             target.setDate(target.getDate() + 1);
           }
 
+          const isAzan = prayerModes[i] === 0;
           notifications.push({
             id: 101 + i,
             title: `Waktu ${prayerNames[i]}`,
             body: `Telah masuk waktu salat ${prayerNames[i]} (${fmt(h, m)} ${currentTz})`,
+            channelId: isAzan ? AZAN_CHANNEL_ID : VIBRATE_CHANNEL_ID,
             schedule: { at: target, repeats: true, every: "day", allowWhileIdle: true },
-            sound: prayerModes[i] === 0 ? "default" : undefined,
+            sound: isAzan ? "azan.mp3" : undefined,
           });
         });
 
