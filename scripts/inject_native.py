@@ -718,22 +718,20 @@ def update_gradle_version_and_signing():
     txt = re.sub(r"versionCode\s+\d+", f"versionCode {run_num}", txt)
     txt = re.sub(r'versionName\s+"[^"]+"', f'versionName "1.0.{run_num}"', txt)
 
-    if "signingConfigs" not in txt and "buildTypes {" in txt:
-        signing_cfg = """signingConfigs {
-            release {
-                storeFile file("release-keystore.jks")
-                storePassword System.getenv("KEYSTORE_PASSWORD")
-                keyAlias System.getenv("KEY_ALIAS")
-                keyPassword System.getenv("KEY_PASSWORD")
-            }
-        }
-        buildTypes {"""
-        txt = txt.replace("buildTypes {", signing_cfg, 1)
-
-    if "signingConfig signingConfigs.release" not in txt and "release {" in txt:
+    if "signingConfig signingConfigs.release" not in txt:
         txt = txt.replace(
-            "release {",
-            "release {\n                signingConfig signingConfigs.release",
+            "buildTypes {\n        release {",
+            "signingConfigs {\n"
+            "        release {\n"
+            '            storeFile file("release-keystore.jks")\n'
+            '            storePassword System.getenv("KEYSTORE_PASSWORD")\n'
+            '            keyAlias System.getenv("KEY_ALIAS")\n'
+            '            keyPassword System.getenv("KEY_PASSWORD")\n'
+            "        }\n"
+            "    }\n"
+            "    buildTypes {\n"
+            "        release {\n"
+            "            signingConfig signingConfigs.release",
             1,
         )
 
@@ -743,7 +741,7 @@ def update_gradle_version_and_signing():
 def main():
     src_root = Path("android/app/src/main/java")
     pkg, main_file = detect_package_and_main(src_root)
-    write_java_files(src_root if False else main_file.parent, pkg, main_file)
+    write_java_files(main_file.parent, pkg, main_file)
     update_manifest(pkg)
     update_gradle_version_and_signing()
     print(f"Injected native Qibla & Azan into {main_file.parent} (pkg={pkg})")
