@@ -51,26 +51,7 @@ jobs:
         run: |
           if [ -f assets/icon.jpeg ]; then
             python3 -m pip install --quiet pillow
-            python3 - <<'EOF'
-            from PIL import Image
-            import os
-
-            src = Image.open("assets/icon.jpeg").convert("RGBA")
-            sizes = {
-                "mipmap-mdpi": 48,
-                "mipmap-hdpi": 72,
-                "mipmap-xhdpi": 96,
-                "mipmap-xxhdpi": 144,
-                "mipmap-xxxhdpi": 192,
-            }
-            for folder, px in sizes.items():
-                out_dir = os.path.join("android/app/src/main/res", folder)
-                os.makedirs(out_dir, exist_ok=True)
-                resized = src.resize((px, px), Image.Resampling.LANCZOS)
-                resized.save(os.path.join(out_dir, "ic_launcher.png"))
-                resized.save(os.path.join(out_dir, "ic_launcher_round.png"))
-                resized.save(os.path.join(out_dir, "ic_launcher_foreground.png"))
-            EOF
+            python3 scripts/generate_icons.py
           fi
 
       - name: Build Debug APK
