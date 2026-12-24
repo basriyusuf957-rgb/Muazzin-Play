@@ -164,11 +164,7 @@ public class AzanAlarmScheduler {
                 int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
                 PendingIntent pi = PendingIntent.getBroadcast(context, id, intent, flags);
 
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !am.canScheduleExactAlarms()) {
-                    am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), pi);
-                } else {
-                    am.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, cal.getTimeInMillis(), pi);
-                }
+                scheduleWithPolicy(context, am, cal.getTimeInMillis(), pi, mode);
             }
         } catch (Exception ignored) {}
     }
@@ -187,6 +183,22 @@ public class AzanAlarmScheduler {
 
         int flags = PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE;
         PendingIntent pi = PendingIntent.getBroadcast(context, 9901, intent, flags);
+        scheduleWithPolicy(context, am, triggerAt, pi, 0);
+    }
+
+    private static void scheduleWithPolicy(Context context, AlarmManager am, long triggerAt, PendingIntent pi, int mode) {
+        if (mode == 0) {
+            Intent showIntent = new Intent(context, MainActivity.class);
+            showIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_SINGLE_TOP);
+            PendingIntent showPi = PendingIntent.getActivity(
+                context, 7799, showIntent,
+                PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE
+            );
+            AlarmManager.AlarmClockInfo info = new AlarmManager.AlarmClockInfo(triggerAt, showPi);
+            am.setAlarmClock(info, pi);
+            return;
+        }
+
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !am.canScheduleExactAlarms()) {
             am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, triggerAt, pi);
         } else {
@@ -484,7 +496,11 @@ import org.json.JSONArray;
 @CapacitorPlugin(
     name = "AzanNative",
     permissions = {
-        @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS })
+        @Permission(alias = "notifications", strings = { Manifest.permission.POST_NOTIFICATIONS }),
+        @Permission(alias = "location", strings = {
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+            Manifest.permission.ACCESS_FINE_LOCATION
+        })
     }
 )
 public class AzanBridgePlugin extends Plugin {
@@ -644,6 +660,8 @@ def update_manifest(pkg: str):
     root = tree.getroot()
 
     needed_perms = [
+        "android.permission.ACCESS_COARSE_LOCATION",
+        "android.permission.ACCESS_FINE_LOCATION",
         "android.permission.POST_NOTIFICATIONS",
         "android.permission.SCHEDULE_EXACT_ALARM",
         "android.permission.USE_EXACT_ALARM",
